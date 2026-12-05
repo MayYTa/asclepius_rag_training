@@ -11,6 +11,13 @@ Next.js + Payload CMS app for bariatric patients and their clinicians. In the MV
 assistant ran on `gpt-oss-120b` through Groq. Here it runs **fully locally with
 Ollama**, and Groq remains an option.
 
+## Collaborators
+
+| | Role |
+|---|---|
+| [**MayYTa**](https://github.com/MayYTa) | Author. Built the RAG component of the original Asclepius MVP; leads this rebuild |
+| **Claude** (Anthropic, via [Claude Code](https://claude.com/claude-code)) | AI pair programmer. Helped design and implement the project structure, PDF parsing and indexing pipeline, and tests |
+
 ## My role in the original project
 
 I was responsible for the clinical assistant:
@@ -64,8 +71,8 @@ Requirements: Python ≥ 3.11 and [Ollama](https://ollama.com).
 ollama pull qwen3:4b            # generation (or set OLLAMA_MODEL=qwen3.5:9b)
 ollama pull nomic-embed-text    # embeddings
 
-# 2. Environment
-python -m venv .venv && source .venv/bin/activate
+# 2. Environment (conda; developed with Python 3.12)
+conda create -n asclepius python=3.12 -y && conda activate asclepius
 pip install -e ".[dev,api]"
 cp .env.example .env
 

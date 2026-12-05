@@ -12,6 +12,7 @@ dependencies = [
     "pymupdf>=1.24",        # PDF parsing for the clinical guidelines
     "httpx>=0.27",          # Groq (OpenAI-compatible) client
     "pyyaml>=6.0",          # source manifest
+    "snowballstemmer>=2.2", # Spanish stemming for BM25
 ]
 
 [project.optional-dependencies]

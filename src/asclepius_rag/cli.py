@@ -60,6 +60,39 @@ def _cmd_search(args: argparse.Namespace) -> None:
             print(f"         {hit.text[:args.width].replace(chr(10), ' ')}")
 
 
+def _cmd_ask(args: argparse.Namespace) -> None:
+    from asclepius_rag.patient import PatientProfile
+    from asclepius_rag.rag import AsclepiusRAG
+
+    settings = get_settings()
+    patient = PatientProfile(
+        days_since_surgery=args.days, technique=args.technique,
+        daily_protein_g=settings.default_daily_protein_g,
+        daily_water_ml=settings.default_daily_water_ml,
+        max_meal_volume_ml=args.max_volume or settings.default_max_meal_volume_ml,
+    )
+    res = AsclepiusRAG(settings, retrieval_mode=args.mode).ask(args.question, patient)
+    print(f"\n{res.answer}\n")
+    print(f"── {res.badge} · {res.llm_mode}"
+          + (f" · guardrail={res.guardrail}" if res.guardrail else "")
+          + f" · {res.timings.get('total_s', 0):.1f}s")
+    if res.notice:
+        print(f"   notice: {res.notice}")
+    for s in res.sources:
+        mark = "*" if s.n in res.cited else " "
+        page = f" p.{s.page}" if s.page else ""
+        print(f" {mark}[{s.n}] {s.organization}{page} · {s.heading[:90]}")
+
+
+def _cmd_eval(args: argparse.Namespace) -> None:
+    from asclepius_rag.evaluation import run
+
+    _, md_path = run(get_settings(), tuple(args.modes), args.generate, args.k, args.k_foods,
+                     args.name)
+    print(md_path.read_text(encoding="utf-8"))
+    print(f"saved {md_path} (+ .json)")
+
+
 def _cmd_stats(_: argparse.Namespace) -> None:
     from asclepius_rag.vectorstore import VectorStore
 
@@ -103,7 +136,24 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(func=_cmd_search)
 
     sub.add_parser("stats", help="count indexed chunks").set_defaults(func=_cmd_stats)
-    # Step 3: ask, eval   ·   Step 4: serve
+
+    p = sub.add_parser("ask", help="answer a question with the full RAG pipeline")
+    p.add_argument("question")
+    p.add_argument("--mode", choices=["mvp", "bm25", "vector", "hybrid"], default="hybrid")
+    p.add_argument("--days", type=int, help="days since surgery (sets the recovery phase)")
+    p.add_argument("--technique", help='e.g. "manga gástrica"')
+    p.add_argument("--max-volume", type=int, help="prescribed max ml per intake")
+    p.set_defaults(func=_cmd_ask)
+
+    p = sub.add_parser("eval", help="evaluate retrieval, guardrails and (optionally) answers")
+    p.add_argument("--modes", nargs="+", default=["mvp", "bm25", "vector", "hybrid"],
+                   choices=["mvp", "bm25", "vector", "hybrid"])
+    p.add_argument("--generate", action="store_true", help="also generate answers (slow)")
+    p.add_argument("-k", type=int, default=5, help="guideline chunks retrieved")
+    p.add_argument("--k-foods", type=int, default=3, help="food records retrieved")
+    p.add_argument("--name", help="results file name (default: timestamp)")
+    p.set_defaults(func=_cmd_eval)
+    # Step 4: serve
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.WARNING if args.quiet else logging.INFO,

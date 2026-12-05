@@ -48,6 +48,10 @@ class Settings:
     )
     collection_prefix: str = field(default_factory=lambda: _env("COLLECTION_PREFIX", "asclepius"))
     top_k: int = field(default_factory=lambda: int(_env("TOP_K", "5")))
+    # weight of the vector ranking in hybrid RRF (BM25 weight = 1.0)
+    hybrid_vector_weight: float = field(
+        default_factory=lambda: float(_env("HYBRID_VECTOR_WEIGHT", "1.0"))
+    )
 
     default_max_meal_volume_ml: int = field(
         default_factory=lambda: int(_env("DEFAULT_MAX_MEAL_VOLUME_ML", "150"))
