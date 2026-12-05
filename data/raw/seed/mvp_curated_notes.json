@@ -1,0 +1,65 @@
+{
+  "_note": "Curated knowledge chunks from the original Asclepius MVP (src/seed.ts). Written by the team as summaries attributed to each organization; they are not verbatim guideline text.",
+  "documents": [
+    {
+      "based_on": "ASMBS",
+      "title": "Guía Clínica de Nutrición Perioperatoria en Cirugía Bariátrica",
+      "chunks": [
+        {
+          "heading": "Meta proteica y control de volumen gástrico",
+          "content": "Los pacientes post-manga gástrica y bypass en Y de Roux requieren entre 60 y 80 g de proteína de alto valor biológico al día. Las porciones sólidas o blandas no deben superar 100 a 150 ml por ingesta en etapas intermedias, masticando lentamente cada bocado (20 a 30 segundos)."
+        },
+        {
+          "heading": "Separación de líquidos e hidratación",
+          "content": "Para evitar distensión del reservorio gástrico, vómitos y vaciamiento rápido, se debe evitar beber líquidos durante las comidas y esperar al menos 30 minutos antes y después de ingerir alimentos sólidos. Meta mínima de hidratación: 1.5 a 1.8 litros diarios en sorbos pequeños."
+        },
+        {
+          "heading": "Suplementación micronutricional",
+          "content": "La suplementación diaria incluye multivitamínico bariátrico completo, citrato de calcio con vitamina D, vitamina B12 y hierro según control sérico. El calcio debe separarse al menos 2 horas de la toma de hierro para no competir por la absorción."
+        }
+      ]
+    },
+    {
+      "based_on": "IFSO",
+      "title": "Consenso de Seguimiento Nutricional y Prevención de Complicaciones",
+      "chunks": [
+        {
+          "heading": "Síndrome de dumping y taquicardia postprandial",
+          "content": "El consumo de azúcares simples, bebidas azucaradas o volúmenes elevados puede desencadenar dumping temprano con taquicardia, sudoración, náuseas o mareos dentro de los 15 a 30 minutos posteriores a comer. Ante taquicardia postprandial o vómitos persistentes se debe suspender la ingesta y consultar al equipo bariátrico."
+        },
+        {
+          "heading": "Progresión de texturas y señales de alarma",
+          "content": "La transición alimentaria progresa desde líquidos claros a purés, textura blanda y finalmente sólidos adaptados hacia el quinto mes. Signos como vómitos repetidos, incapacidad para hidratarse o dolor abdominal intenso requieren valoración médica urgente."
+        }
+      ]
+    },
+    {
+      "based_on": "MINSA",
+      "title": "Orientación Alimentaria Postoperatoria y Seguridad Alimentaria",
+      "chunks": [
+        {
+          "heading": "Preparaciones locales seguras sin irritantes",
+          "content": "En la gastronomía peruana adaptada, se recomienda evitar ajíes picantes, frituras, aderezos con exceso de aceite, embutidos y bebidas gasificadas durante la recuperación bariátrica. Priorizar cocciones al vapor, sancochado o guisos ligeros sin condimentos irritantes."
+        },
+        {
+          "heading": "Higiene y cocción de alimentos proteicos",
+          "content": "En pacientes post-cirugía bariátrica se sugiere preferir carnes blancas magras (pollo, pavo, pescado blanco fresco bien cocido) en lugar de preparaciones crudas en etapas tempranas o medias, cuidando la temperatura tibia y textura suave."
+        }
+      ]
+    },
+    {
+      "based_on": "CENAN",
+      "title": "Tablas Peruanas y Adaptación de Platos Limeños",
+      "chunks": [
+        {
+          "heading": "Purés y preparaciones limeñas adaptadas",
+          "content": "Alternativas limeñas recomendadas a partir de textura blanda y mes 5+: puré de zapallo macre o papa amarilla enriquecido con pollo deshilachado o huevo; pescado blanco (lenguado, perico o bonito magro) al vapor con quinua bien cocida; causa limeña ligera sin ají irritante y con mínimo aceite vegetal rellena de pollo desmenuzado o atún al agua."
+        },
+        {
+          "heading": "Caldos y proteínas de alta densidad nutricional",
+          "content": "Un caldo de pollo o pescado debe servirse desgrasado y acompañado de la presa desmenuzada para aportar proteína efectiva, cuidando que el volumen total de la taza no supere los 150 ml por toma para evitar sobrellenado gástrico."
+        }
+      ]
+    }
+  ]
+}

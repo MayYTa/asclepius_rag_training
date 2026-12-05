@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets
+.env
+
+# Data: source PDFs are NOT redistributed (licensing: some are member-only or
+# CC BY-NC-ND). Download them with the manifest in data/sources.yaml.
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/seed/
+
+# Generated artifacts
+data/processed/*
+!data/processed/.gitkeep
+data/chroma/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

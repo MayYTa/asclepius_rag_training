@@ -1,0 +1,126 @@
+# Clinical knowledge sources for the RAG index.
+#
+# PDFs are NOT committed (see .gitignore): download them into data/raw/<id>.pdf.
+# `status: unavailable` marks sources we could not obtain (member-only / paywalled);
+# their key points are covered by the curated notes from the original MVP (data/raw/seed/).
+#
+# `parser` tells the ingestion pipeline how to read each file:
+#   kind: prose        -> section-aware text extraction + chunking (ingest/pdf_prose.py)
+#   kind: food_table   -> CENAN composition table, one record per food (ingest/cenan_table.py)
+#   kind: curated_json -> pre-written chunks (ingest/seed.py)
+#   pages: [first, last]          1-based, inclusive
+#   min_font_size                 drop smaller text (tables, footnotes, running headers)
+#   drop_font_sizes               drop exact sizes (decorative pull-quotes)
+#   font_headings                 detect headings from font size / bold
+#   heading_min_size              any line at least this size is a heading
+#   heading_patterns              regexes that always mark a heading
+#   skip_patterns                 headings whose section is skipped (e.g. per-question bibliographies)
+#   stop_patterns                 headings after which parsing stops (e.g. References)
+
+sources:
+  - id: asmbs_aace_2019
+    organization: ASMBS
+    title: >-
+      Clinical Practice Guidelines for the Perioperative Nutrition, Metabolic, and
+      Nonsurgical Support of Patients Undergoing Bariatric Procedures – 2019 Update
+    year: 2019
+    url: https://doi.org/10.1016/j.soard.2019.10.025
+    language: en
+    status: unavailable
+    access: ASMBS member-only / journal paywall
+
+  - id: asmbs_micronutrients_2016
+    organization: ASMBS
+    title: >-
+      ASMBS Integrated Health Nutritional Guidelines for the Surgical Weight Loss
+      Patient – 2016 Update: Micronutrients
+    year: 2016
+    url: https://pubmed.ncbi.nlm.nih.gov/28392254/
+    language: en
+    status: unavailable
+    access: journal paywall (institutional login)
+
+  - id: ifso_recurrent_weight_2024
+    organization: IFSO
+    title: >-
+      Therapeutic Options for Recurrence of Weight and Obesity Related Complications
+      After Metabolic and Bariatric Surgery: An IFSO Position Statement
+    year: 2024
+    url: https://doi.org/10.1007/s11695-024-07489-7
+    language: en
+    access: Obesity Surgery 34:3944–3962 (Springer)
+    parser:
+      kind: prose
+      pages: [1, 13]
+      min_font_size: 9.5          # 8.5pt = tables, running headers, references
+      font_headings: true
+      heading_min_size: 10.9
+      skip_patterns: ['^Abbreviations$', '^Keywords']
+      drop_patterns: [' · .* · ', '^Received:', '^©', '^Extended author information', '^REVIEW$']
+      stop_patterns: ['^Declarations$', '^References$', '^Funding']
+
+  - id: minsa_guias_alimentarias_2019
+    organization: MINSA
+    title: Guías alimentarias para la población peruana
+    year: 2019
+    url: https://repositorio.ins.gob.pe/items/79cad57d-b7a7-49da-8e4b-e134bd584c82/full
+    language: es
+    access: free; CC BY-NC-ND 2.5 PE (RM 1353-2018/MINSA)
+    parser:
+      kind: prose
+      pages: [15, 51]
+      min_font_size: 8.5
+      drop_font_sizes: [18.0, 19.0, 20.0]   # decorative pull-quotes repeating body text
+      columns: 2                            # two-column layout (recipes, messages)
+      font_headings: true
+      heading_min_size: 12.0
+      heading_patterns: ['^Mensaje \d+$', '^Temática [A-Z]:']
+      parent_patterns: ['^\d\. [A-ZÁÉÍÓÚ]', '^Anexo \d']
+      stop_patterns: ['^Bibliografía$']
+
+  - id: essalud_gpc_obesidad_quirurgica_2020
+    organization: EsSalud   # IETSI, Peruvian social security (not MINSA)
+    title: Guía de Práctica Clínica para el manejo quirúrgico de la obesidad en adultos (GPC N° 38, EsSalud-IETSI)
+    year: 2020
+    url: https://ietsi.essalud.gob.pe/gpc-guias-de-practica-clinica/
+    language: es
+    access: free on the IETSI portal
+    parser:
+      kind: prose
+      pages: [17, 81]             # recommendations list + per-question development
+      min_font_size: 9.5          # 7–8pt = GRADE evidence tables
+      font_headings: false        # bold is used inside tables/body; rely on patterns
+      heading_patterns:
+        - '^Pregunta \d+(\.\d+)?[.:]?\s'
+        - '^Lista de recomendaciones'
+        - '^Introducción$'
+        - '^Evidencia por cada desenlace'
+        - '^Balance beneficios'
+        - '^Recomendaciones? y justificación'
+        - '^Buenas? [Pp]rácticas? [Cc]línicas?'
+        - '^Planteamiento de puntos de buenas'
+        - '^V\.\s'
+      parent_patterns: ['^Pregunta \d', '^Lista de recomendaciones']
+      skip_patterns: ['^Bibliografía por desenlace', '^Búsqueda de RS', '^Preguntas PICO']
+      stop_patterns: ['^Referencias']
+
+  - id: cenan_tpca_2023
+    organization: CENAN
+    title: Tablas peruanas de composición de alimentos (11.a edición)
+    year: 2023
+    url: https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download
+    language: es
+    access: free; reproduction authorized citing the source
+    parser:
+      kind: food_table
+      pages: [16, 185]
+
+  - id: mvp_curated_notes
+    organization: Asclepius
+    title: Notas clínicas curadas del MVP Asclepius (resumen de ASMBS, IFSO, MINSA y CENAN)
+    url: https://github.com/JUANRV27/Asclepius_mvp
+    language: es
+    access: written by the Asclepius team; summaries, not verbatim guideline text
+    parser:
+      kind: curated_json
+      file: seed/mvp_curated_notes.json
