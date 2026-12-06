@@ -76,3 +76,40 @@ def test_lexical_modes_need_no_ollama(retriever):
 def test_unknown_mode(retriever):
     with pytest.raises(ValueError):
         retriever.retrieve("x", mode="magic")  # type: ignore[arg-type]
+
+
+class BrokenEmbedder:
+    def embed_query(self, text):
+        raise RuntimeError("Ollama returned 0 embeddings for 1 inputs")
+
+
+def test_hybrid_degrades_to_bm25_when_vector_side_fails():
+    r = Retriever(Settings(), chunks=GUIDES + FOODS, embedder=BrokenEmbedder())
+    res = r.retrieve("líquidos durante las comidas", mode="hybrid", k=2)
+    assert res.guidelines[0].chunk.id == "g2"
+    assert res.degraded and "BM25" in res.degraded
+    with pytest.raises(RuntimeError):
+        r.retrieve("líquidos", mode="vector")
+
+
+class FakeReranker:
+    def score(self, query, chunks):
+        # prefers the "Menestras" chunk whatever the fused order was
+        return [10.0 if c.id == "g3" else 0.0 for c in chunks]
+
+
+class FakeEmbedder:
+    def embed_query(self, text):
+        return [0.0]
+
+
+class FakeStore:
+    def query(self, kind, vec, n):
+        return []
+
+
+def test_rerank_mode_reorders_candidates():
+    r = Retriever(Settings(), chunks=GUIDES + FOODS, embedder=FakeEmbedder(), store=FakeStore(),
+                  reranker=FakeReranker())
+    res = r.retrieve("proteína y menestras", mode="rerank", k=2)
+    assert res.guidelines[0].chunk.id == "g3"

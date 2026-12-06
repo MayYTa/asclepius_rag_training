@@ -69,3 +69,16 @@ def test_eval_rules_match_the_index(name):
     from asclepius_rag.ingest.pipeline import read_chunks
 
     assert validate_rules(load_questions(QUESTION_SETS[name]), read_chunks()) == []
+
+
+def test_judge_agreement_kappa(tmp_path):
+    from asclepius_rag.judge import agreement
+
+    labels = tmp_path / "l.yaml"
+    labels.write_text("report: x\nlabels:\n  a: {faithful: true}\n  b: {faithful: true}\n"
+                      "  c: {faithful: false}\n  d: {faithful: false}\n", encoding="utf-8")
+    report = {"judge": {"rows": [{"id": "a", "faithful": True}, {"id": "b", "faithful": False},
+                                 {"id": "c", "faithful": False}, {"id": "d", "faithful": False}]}}
+    ag = agreement(report, labels)
+    assert ag["accuracy"] == 0.75 and ag["judge_strict"] == 1 and ag["judge_lenient"] == 0
+    assert abs(ag["kappa"] - 0.5) < 1e-9

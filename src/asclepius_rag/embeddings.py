@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Iterator, Sequence
 
 import ollama
@@ -35,9 +36,20 @@ class OllamaEmbedder:
     def _embed(self, texts: Sequence[str]) -> list[list[float]]:
         vectors: list[list[float]] = []
         for batch in _batches(list(texts), self.batch_size):
-            response = self.client.embed(model=self.model, input=list(batch), truncate=True)
-            vectors.extend(list(v) for v in response.embeddings)
+            vectors.extend(self._embed_batch(list(batch)))
         return vectors
+
+    def _embed_batch(self, batch: list[str], attempts: int = 2) -> list[list[float]]:
+        # Under VRAM pressure (models being swapped) Ollama can answer with an empty list;
+        # retry once, then fail loudly instead of an IndexError further down.
+        for attempt in range(attempts):
+            response = self.client.embed(model=self.model, input=batch, truncate=True)
+            if len(response.embeddings) == len(batch):
+                return [list(v) for v in response.embeddings]
+            if attempt + 1 < attempts:
+                time.sleep(0.5)
+        raise RuntimeError(f"Ollama returned {len(response.embeddings)} embeddings for "
+                           f"{len(batch)} inputs (model {self.model!r})")
 
     def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         return self._embed([self.doc_prefix + t for t in texts])

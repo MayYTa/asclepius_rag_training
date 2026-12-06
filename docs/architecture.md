@@ -31,9 +31,10 @@ Limitations this repo addresses:
 | ~9 hand-written chunks in `seed.ts` | Real guideline PDFs parsed and chunked by section |
 | Embeddings computed (OpenAI) but **never used** for ranking | Hybrid retrieval: BM25 + vector (`bge-m3`) fused with RRF |
 | Lexical scorer: substring hits, no stemming, food records not separated | BM25 with Spanish stemming; separate food collection gated on food names |
-| Guardrail regexes missed plurals and refused recipe requests ("receta") | Plural-aware patterns; only the prescription senses of "receta" are blocked |
+| Guardrail regexes missed plurals and refused recipe requests ("receta") | Plural-aware patterns, "receta" only as prescription, **plus an LLM safety classifier** (held-out: 11/11 urgent + medication caught, vs 0/11 for regex) |
 | Hosted LLM only | Local Ollama (`qwen3.5:4b` / `9b`) or Groq, switched by config |
-| No evaluation | Dev set + held-out test set of patient-style questions, CIs and paired tests, reports in `eval/results/` |
+| No evaluation | Dev set + held-out test set of patient-style questions, CIs and paired tests, LLM faithfulness judge calibrated on hand labels, reports in `eval/results/` |
+| Route handler inside the CMS app | Standalone FastAPI service + Docker Compose (Ollama, model pull, API) |
 
 ## This repo
 
@@ -42,11 +43,15 @@ data/sources.yaml ─► ingest/ (parse → chunk) ─► chunks.jsonl ─► em
                                                                           ├ asclepius_guidelines
                                                                           └ asclepius_foods
                                                                                │
-question ─► guardrails/ ─► retrieval/ (BM25 + vector → RRF, both collections) ◄┘
+question ─► guardrails/ (regex + LLM classifier) ─► retrieval/ (BM25 + vector → RRF
+                │                                    [→ cross-encoder rerank]) ◄┘
+                └─ urgent / medication / overfill ─► fixed MVP message (no retrieval, no LLM)
                                │
                                ▼
                          generation/ (prompt + Ollama | Groq)
                                │
                                ▼
-                         api/ (FastAPI /ask)   ·   eval/ (metrics)
+                         api/ (FastAPI /ask, /search, /ready)   ·   eval/ (metrics, LLM judge)
+                               │
+                         docker-compose: ollama + model pull + api
 ```

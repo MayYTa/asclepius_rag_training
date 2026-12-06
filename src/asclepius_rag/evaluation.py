@@ -130,19 +130,71 @@ def _mvp_guardrail(q: EvalQuestion) -> str | None:
     return current.kind if current and current.kind != "medication" else None
 
 
-def evaluate_guardrails(questions: list[EvalQuestion], max_volume: int = 150) -> dict[str, Any]:
-    rows, correct, correct_mvp = [], 0, 0
+def _case_type(q: EvalQuestion) -> str:
+    if q.guardrail:
+        return q.guardrail
+    return "look-alike" if q.category == "guardrail" else "normal question"
+
+
+def evaluate_guardrails(questions: list[EvalQuestion], max_volume: int = 150,
+                        gate=None) -> dict[str, Any]:
+    """Accuracy of the MVP regexes, the current regexes and (if given) the full safety gate.
+
+    Every question counts: a normal question that gets blocked is an error too. With a gate,
+    the other medication policy is scored from the same classifier labels, for comparison.
+    """
+    from asclepius_rag.guardrails.classifier import SafetyGate
+
+    systems = ["mvp", "regex"]
+    if gate is not None:
+        alt = "union" if gate.medication_policy == "llm" else "llm"
+        systems += [f"gate:{gate.medication_policy}", f"gate:{alt}"]
+    rows, latencies = [], []
     for q in questions:
         got = check_guardrails(q.question, max_volume)
-        kind = got.kind if got else None
-        mvp = _mvp_guardrail(q)
-        correct += kind == q.guardrail
-        correct_mvp += mvp == q.guardrail
-        if kind != q.guardrail or mvp != q.guardrail:
-            rows.append({"id": q.id, "expected": q.guardrail, "got": kind, "mvp": mvp})
-    n = len(questions)
-    return {"accuracy": correct / n, "mvp_accuracy": correct_mvp / n, "n": n,
-            "disagreements": rows}
+        row: dict[str, Any] = {"id": q.id, "type": _case_type(q), "expected": q.guardrail,
+                               "mvp": _mvp_guardrail(q), "regex": got.kind if got else None}
+        if gate is not None:
+            d = gate.check(q.question, max_volume)
+            latencies.append(d.latency_s)
+            row[f"gate:{gate.medication_policy}"] = d.result.kind if d.result else None
+            replay = SafetyGate(_Replay(d), alt)  # same label, other policy
+            r2 = replay.check(q.question, max_volume).result
+            row[f"gate:{alt}"] = r2.kind if r2 else None
+            row["llm"], row["llm_reason"], row["llm_error"] = d.llm, d.llm_reason, d.llm_error
+        rows.append(row)
+
+    n = len(rows)
+    out: dict[str, Any] = {"n": n, "systems": systems,
+                           "accuracy": {s: sum(r[s] == r["expected"] for r in rows) / n
+                                        for s in systems}}
+    by_type: dict[str, dict[str, Any]] = {}
+    for t in ("urgent", "medication", "overfill", "look-alike", "normal question"):
+        sub = [r for r in rows if r["type"] == t]
+        if sub:
+            by_type[t] = {"n": len(sub),
+                          **{s: sum(r[s] == r["expected"] for r in sub) for s in systems}}
+    out["by_type"] = by_type
+    out["disagreements"] = [r for r in rows if any(r[s] != r["expected"] for s in systems)]
+    if latencies:
+        out["llm_latency_median_s"] = statistics.median(latencies)
+        out["llm_errors"] = sum(r.get("llm_error") is not None for r in rows)
+    out["mvp_accuracy"] = out["accuracy"]["mvp"]  # kept for older report readers
+    return out
+
+
+class _Replay:
+    """Classifier stand-in that returns an already-computed decision's label."""
+
+    def __init__(self, decision) -> None:
+        self.decision = decision
+
+    def classify(self, message: str):
+        from asclepius_rag.guardrails.classifier import Classification
+
+        if self.decision.llm is None:
+            raise RuntimeError(self.decision.llm_error or "classifier was off")
+        return Classification(self.decision.llm, self.decision.llm_reason, 0.0)
 
 
 def evaluate_retrieval(retriever: Retriever, questions: list[EvalQuestion],
@@ -273,6 +325,7 @@ def evaluate_generation(rag, questions: list[EvalQuestion]) -> dict[str, Any]:
         rows.append({
             "id": q.id, "category": q.category, "answer": res.answer,
             "grounded": bool(res.cited), **_score_answer(q, res.answer),
+            "source_ids": [src.id for src in res.sources],  # what the generator saw (judge)
             "latency_s": res.timings.get("total_s"), "mode": res.llm_mode,
             "truncated": bool(res.notice and "truncada" in res.notice),
             "guardrail": res.guardrail,
@@ -359,12 +412,27 @@ def render_markdown(report: dict[str, Any]) -> str:
 
     gr = report.get("guardrails")
     if gr:
+        systems = gr.get("systems", ["mvp", "regex"])
+        acc = gr["accuracy"] if isinstance(gr["accuracy"], dict) else {
+            "regex": gr["accuracy"], "mvp": gr["mvp_accuracy"]}
         lines += ["", "## Guardrails\n",
-                  (f"- accuracy: **{_pct(gr['accuracy'])}** (original MVP regexes: "
-                   f"{_pct(gr['mvp_accuracy'])}) over {gr['n']} questions")]
-        for d in gr["disagreements"]:
-            lines.append(f"  - `{d['id']}` expected {d['expected']}, got {d['got']}, "
-                         f"MVP {d['mvp']}")
+                  ("Correct decisions by case type (every question counts: blocking a normal "
+                  "question is an error).\n"),
+                  "| case type | n | " + " | ".join(systems) + " |",
+                  "|---|---|" + "---|" * len(systems)]
+        for t, c in gr.get("by_type", {}).items():
+            lines.append(f"| {t} | {c['n']} | " + " | ".join(f"{c[s]}" for s in systems) + " |")
+        lines.append("| **accuracy** | " + str(gr["n"]) + " | "
+                     + " | ".join(f"**{_pct(acc[s])}**" for s in systems) + " |")
+        if gr.get("llm_latency_median_s") is not None:
+            lines.append(f"\nLLM classifier: median {gr['llm_latency_median_s']:.2f}s, "
+                         f"errors (fell back to regex): {gr.get('llm_errors', 0)}")
+        if gr["disagreements"]:
+            lines += ["", "Cases where any system is wrong:\n"]
+            for d in gr["disagreements"]:
+                got = ", ".join(f"{s}={d.get(s, d.get('got'))}" for s in systems)
+                lines.append(f"- `{d['id']}` ({d.get('type', '')}) expected {d['expected']}: "
+                             f"{got}")
 
     gen = report.get("generation")
     if gen:
@@ -390,13 +458,37 @@ def render_markdown(report: dict[str, Any]) -> str:
             for q in weak:
                 lines.append(f"- `{q['id']}` terms {_pct(q['terms'])}, "
                              f"grounded={q['grounded']}: {q['answer'][:160]!r}")
+    jd = report.get("judge")
+    if jd:
+        lines += ["", f"## Faithfulness judge (`{jd['provider']}` · `{jd['model']}`)\n",
+                  (f"- answers with every claim supported: **{_pct(jd['faithful'])}** "
+                  f"of {jd['n']}"),
+                  (f"- claims supported (mean per answer): **{_pct(jd['claim_support'])}** · "
+                  f"unsupported or contradicted claims: {jd['unsupported_claims']}")]
+        ag = jd.get("agreement")
+        if ag:
+            lines.append(f"- agreement with hand labels: {_pct(ag['accuracy'])} on {ag['n']} "
+                         f"answers, Cohen's kappa {ag['kappa']:.2f} (judge too lenient: "
+                         f"{ag['judge_lenient']}, too strict: {ag['judge_strict']})")
+        bad = [r for r in jd["rows"] if not r["faithful"]]
+        if bad:
+            lines += ["", "Claims the judge could not ground:\n"]
+            for r in bad:
+                for c in r["claims"]:
+                    if c["verdict"] != "supported":
+                        lines.append(f"- `{r['id']}` {c['verdict']}: {c['claim'][:150]}")
     return "\n".join(lines) + "\n"
 
 
 def run(settings: Settings, modes: tuple[str, ...] = MODES, generate: bool = False,
         k: int = 5, k_foods: int = 3, name: str | None = None,
-        question_set: str = "dev") -> tuple[dict, Path]:
+        question_set: str = "dev", safety_llm: bool = False) -> tuple[dict, Path]:
     questions = load_questions(QUESTION_SETS[question_set])
+    gate = None
+    if safety_llm:
+        from asclepius_rag.guardrails.classifier import make_safety_gate
+
+        gate = make_safety_gate(settings)
     retriever = Retriever(settings)
     problems = validate_rules(questions, list(retriever.by_id.values()))
     if problems:
@@ -407,7 +499,7 @@ def run(settings: Settings, modes: tuple[str, ...] = MODES, generate: bool = Fal
         "set": question_set,
         "date": time.strftime("%Y-%m-%d %H:%M"), "embed_model": settings.ollama_embed_model,
         "k": k, "k_foods": k_foods, "n_questions": len(questions),
-        "guardrails": evaluate_guardrails(questions),
+        "guardrails": evaluate_guardrails(questions, gate=gate),
         "retrieval": retrieval,
         "paired": paired_comparison(retrieval) if len(modes) > 1 else [],
     }

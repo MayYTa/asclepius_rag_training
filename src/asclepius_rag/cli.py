@@ -89,7 +89,7 @@ def _cmd_eval(args: argparse.Namespace) -> None:
     from asclepius_rag.evaluation import run
 
     _, md_path = run(get_settings(), tuple(args.modes), args.generate, args.k, args.k_foods,
-                     args.name, args.set)
+                     args.name, args.set, args.safety)
     print(md_path.read_text(encoding="utf-8"))
     print(f"saved {md_path} (+ .json)")
 
@@ -99,6 +99,27 @@ def _cmd_rescore(args: argparse.Namespace) -> None:
 
     for path in args.reports:
         print(f"rescored {rescore(Path(path))}")
+
+
+def _cmd_judge(args: argparse.Namespace) -> None:
+    import json
+
+    from asclepius_rag.evaluation import render_markdown
+    from asclepius_rag.ingest.pipeline import read_chunks
+    from asclepius_rag.judge import agreement, judge_report
+
+    path = Path(args.report)
+    if args.labels_only:
+        report = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        report = judge_report(path, get_settings(), {c.id: c for c in read_chunks()})
+    if args.labels:
+        report["judge"]["agreement"] = agreement(report, Path(args.labels))
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    md = path.with_suffix(".md")
+    md.write_text(render_markdown(report), encoding="utf-8")
+    text = md.read_text(encoding="utf-8")
+    print(text[text.index("## Faithfulness judge"):])
 
 
 def _cmd_stats(_: argparse.Namespace) -> None:
@@ -147,7 +168,8 @@ def main(argv: list[str] | None = None) -> None:
 
     p = sub.add_parser("ask", help="answer a question with the full RAG pipeline")
     p.add_argument("question")
-    p.add_argument("--mode", choices=["mvp", "bm25", "vector", "hybrid"], default="hybrid")
+    p.add_argument("--mode", choices=["mvp", "bm25", "vector", "hybrid", "rerank"],
+                   help="retrieval mode (default: RETRIEVAL_MODE, hybrid)")
     p.add_argument("--days", type=int, help="days since surgery (sets the recovery phase)")
     p.add_argument("--technique", help='e.g. "manga gástrica"')
     p.add_argument("--max-volume", type=int, help="prescribed max ml per intake")
@@ -155,14 +177,23 @@ def main(argv: list[str] | None = None) -> None:
 
     p = sub.add_parser("eval", help="evaluate retrieval, guardrails and (optionally) answers")
     p.add_argument("--modes", nargs="+", default=["mvp", "bm25", "vector", "hybrid"],
-                   choices=["mvp", "bm25", "vector", "hybrid"])
+                   choices=["mvp", "bm25", "vector", "hybrid", "rerank"])
     p.add_argument("--generate", action="store_true", help="also generate answers (slow)")
     p.add_argument("-k", type=int, default=5, help="guideline chunks retrieved")
     p.add_argument("--k-foods", type=int, default=3, help="food records retrieved")
     p.add_argument("--set", choices=["dev", "test"], default="dev",
                    help="dev = questions.yaml (tuned on), test = held-out test_questions.yaml")
+    p.add_argument("--safety", action="store_true",
+                   help="also score the LLM safety classifier (one LLM call per question)")
     p.add_argument("--name", help="results file name (default: <set>-<timestamp>)")
     p.set_defaults(func=_cmd_eval)
+
+    p = sub.add_parser("judge", help="LLM-as-judge faithfulness check of saved answers")
+    p.add_argument("report", metavar="JSON", help="eval/results/<name>.json with answers")
+    p.add_argument("--labels", help="hand labels (eval/judge_labels.yaml) to measure agreement")
+    p.add_argument("--labels-only", action="store_true",
+                   help="only recompute agreement with --labels, don't re-run the judge")
+    p.set_defaults(func=_cmd_judge)
 
     p = sub.add_parser("rescore", help="re-score saved answers after fixing labels or scorers")
     p.add_argument("reports", nargs="+", metavar="JSON", help="eval/results/<name>.json")

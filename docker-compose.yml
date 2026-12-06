@@ -1,0 +1,69 @@
+# docker compose up -d        (or: podman compose up -d)
+#
+# 1. ollama       local LLM server; models live in the `ollama` volume
+# 2. ollama-pull  one-shot: pulls the generator + embedder (~7 GB the first time)
+# 3. api          FastAPI on :8000, waits for the models; mounts ./data (index)
+#
+# The index must exist in ./data first. Build it on the host (asclepius-rag ingest), or in
+# the container once Ollama is up:  docker compose run --rm api asclepius-rag ingest
+#
+# Already running Ollama on the host? Skip the first two services:
+#   OLLAMA_HOST=http://host.docker.internal:11434 docker compose up -d --no-deps api
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    # GPU (NVIDIA): needs nvidia-container-toolkit on the host. Without it, delete this
+    # block and Ollama runs on CPU (much slower: prefer OLLAMA_MODEL=qwen3.5:4b).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${OLLAMA_MODEL:-qwen3.5:9b} && ollama pull ${OLLAMA_EMBED_MODEL:-bge-m3}"]
+    restart: "no"
+
+  api:
+    build: .
+    image: asclepius-rag:latest
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-bge-m3}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-hybrid}
+      GUARDRAIL_LLM: ${GUARDRAIL_LLM:-on}
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data:Z
+    restart: unless-stopped
+
+volumes:
+  ollama:

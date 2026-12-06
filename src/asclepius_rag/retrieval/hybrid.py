@@ -15,6 +15,7 @@ general questions are not padded with random nutrient rows.
 
 from __future__ import annotations
 
+import logging
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
@@ -25,11 +26,14 @@ from asclepius_rag.embeddings import OllamaEmbedder
 from asclepius_rag.ingest.models import Chunk
 from asclepius_rag.ingest.pipeline import read_chunks
 from asclepius_rag.retrieval.lexical import BM25Index, MVPLexicalScorer, ScoredIds
+from asclepius_rag.retrieval.rerank import CrossEncoderReranker
 from asclepius_rag.retrieval.text import tokenize
 from asclepius_rag.vectorstore import FOODS, GUIDELINES, VectorStore
 
-Mode = Literal["mvp", "bm25", "vector", "hybrid"]
-MODES: tuple[Mode, ...] = ("mvp", "bm25", "vector", "hybrid")
+log = logging.getLogger(__name__)
+
+Mode = Literal["mvp", "bm25", "vector", "hybrid", "rerank"]
+MODES: tuple[Mode, ...] = ("mvp", "bm25", "vector", "hybrid", "rerank")
 
 def fold_plural(token: str) -> str:
     """Light plural folding for exact food-name matching (stems collide: manga→mango)."""
@@ -65,6 +69,7 @@ class RetrievalResult:
     mode: str
     guidelines: list[Retrieved] = field(default_factory=list)
     foods: list[Retrieved] = field(default_factory=list)
+    degraded: str | None = None  # set when hybrid fell back to BM25 (vector side failed)
 
     @property
     def all(self) -> list[Retrieved]:
@@ -89,7 +94,8 @@ def _food_name(chunk: Chunk) -> str:
 class Retriever:
     def __init__(self, settings: Settings, chunks: Sequence[Chunk] | None = None,
                  embedder: OllamaEmbedder | None = None, store: VectorStore | None = None,
-                 candidates: int = 20, vector_weight: float | None = None) -> None:
+                 candidates: int = 20, vector_weight: float | None = None,
+                 reranker: CrossEncoderReranker | None = None) -> None:
         self.settings = settings
         self.vector_weight = (settings.hybrid_vector_weight if vector_weight is None
                               else vector_weight)
@@ -109,6 +115,7 @@ class Retriever:
         self.food_vocab = set().union(*(word_set(c.text) for c in food_names))
         self._embedder = embedder
         self._store = store
+        self._reranker = reranker
         self.candidates = candidates
 
     # lazily created so lexical-only use (tests, eval of bm25/mvp) needs no Ollama/Chroma
@@ -124,6 +131,13 @@ class Retriever:
         if self._store is None:
             self._store = VectorStore(self.settings.chroma_dir, self.settings.collection_prefix)
         return self._store
+
+    @property
+    def reranker(self) -> CrossEncoderReranker:
+        if self._reranker is None:
+            self._reranker = CrossEncoderReranker(self.settings.reranker_model,
+                                                  self.settings.rerank_device)
+        return self._reranker
 
     def mentions_food(self, query: str) -> bool:
         return bool((word_set(query) & self.food_vocab) - GENERIC_FOOD_WORDS)
@@ -142,7 +156,16 @@ class Retriever:
             return self._vector(kind, query_vec, n)
         lexical = self.bm25[kind].search(query, self.candidates)
         dense = self._vector(kind, query_vec, self.candidates)
-        return rrf([lexical, dense], weights=[1.0, self.vector_weight])[:n]
+        fused = rrf([lexical, dense], weights=[1.0, self.vector_weight])
+        if mode == "rerank":
+            return self._rerank(query, fused[: self.candidates], n)
+        return fused[:n]
+
+    def _rerank(self, query: str, candidates: ScoredIds, n: int) -> ScoredIds:
+        chunks = [self.by_id[i] for i, _ in candidates if i in self.by_id]
+        scores = self.reranker.score(query, chunks)
+        ranked = sorted(zip((c.id for c in chunks), scores, strict=True), key=lambda x: -x[1])
+        return ranked[:n]
 
     def retrieve(self, query: str, mode: Mode = "hybrid", k: int | None = None,
                  k_foods: int = 3, include_foods: bool | None = None) -> RetrievalResult:
@@ -151,12 +174,22 @@ class Retriever:
         k = k or self.settings.top_k
         if include_foods is None:
             include_foods = self.mentions_food(query)
-        query_vec = self.embedder.embed_query(query) if mode in ("vector", "hybrid") else None
-
         result = RetrievalResult(query, mode)
+        query_vec = None
+        if mode in ("vector", "hybrid", "rerank"):
+            try:
+                query_vec = self.embedder.embed_query(query)
+            except Exception as exc:
+                if mode == "vector":
+                    raise
+                log.warning("vector search unavailable, %s falls back to BM25: %s", mode, exc)
+                result.degraded = f"vector search unavailable ({type(exc).__name__}); used BM25"
+                mode = "bm25"
+
         result.guidelines = self._wrap(self._rank(GUIDELINES, query, mode, k, query_vec))
         if include_foods and k_foods > 0:
-            result.foods = self._wrap(self._rank(FOODS, query, mode, k_foods, query_vec))
+            food_mode = mode if (mode != "rerank" or self.settings.rerank_foods) else "hybrid"
+            result.foods = self._wrap(self._rank(FOODS, query, food_mode, k_foods, query_vec))
         return result
 
     def _wrap(self, ranking: ScoredIds) -> list[Retrieved]:

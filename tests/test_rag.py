@@ -30,7 +30,7 @@ class FakeLLM:
 
 
 def make(llm):
-    settings = Settings()
+    settings = Settings(guardrail_llm=False)  # regex layer only: no Ollama in unit tests
     return AsclepiusRAG(settings, Retriever(settings, chunks=CHUNKS), llm, retrieval_mode="bm25")
 
 

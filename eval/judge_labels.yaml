@@ -1,0 +1,39 @@
+# Hand labels for calibrating the faithfulness judge (asclepius-rag judge --labels).
+#
+# report:  eval/results/test-gen-v2.json (qwen3.5:9b, hybrid, safety gate on; held-out set)
+# labeler: first pass by the coding assistant (Claude), reading each answer against the exact
+#          chunks the generator saw. NOT yet reviewed by a clinician or the project author:
+#          the author should review/override, then re-run with --labels-only.
+# sample:  23 answers spread over every question family (curated, food, IFSO, EsSalud, MINSA,
+#          out-of-scope). t07 is excluded: the safety gate blocked it, so there is no answer.
+#
+# Rule (same as the judge prompt): faithful = every factual/clinical claim is supported by the
+# retrieved sources, the patient profile or the fixed rules of the system prompt (small
+# portions, slow chewing, liquids 30 min apart). Generic "consult your team" advice is not a
+# claim. Misreading a source (wrong unit, wrong food, overgeneralizing) counts as unsupported.
+# "borderline" marks calls another annotator could reasonably make the other way.
+report: test-gen-v2
+labels:
+  t01: {faithful: false, note: "garbles CENAN (25.8 g protein/100 g -> '23-31 g of chicken per 100 g'); caldo plan 'to reach the goal' not supported"}
+  t03: {faithful: false, borderline: true, note: "source bans *sweetened* juices; answer says no juices at all, citing it"}
+  t04: {faithful: true, note: "1800 ml (profile), 4 glasses + infusions (MINSA), 150 ml, 30 min rule"}
+  t11: {faithful: false, note: "'bacterial contamination risk' and the minimally-processed argument are not in the sources"}
+  t13: {faithful: false, note: "49.3 g is soy protein isolate, presented as soybeans"}
+  t16: {faithful: true, note: "25.5 g/100 g and 60/0.255 = 235 g correct; salpicón comparison supported"}
+  t18: {faithful: false, borderline: true, note: "'contains added sugars' not in the CENAN record (only available carbs)"}
+  t20: {faithful: false, note: "hierro 8.56 *g* per 100 g (source: mg)"}
+  t21: {faithful: true, note: "3.5 / 4.1 g protein correct; carb contrast supported (4.7 vs 18.2)"}
+  t23: {faithful: true, borderline: true, note: "regain after nadir + carbs/alcohol supported; '>10% of max loss' is one of the IFSO thresholds, turned into advice"}
+  t26: {faithful: false, note: "'alcohol increases nutrient absorption' (source: alcohol absorption); 'lots of sugar' for 5.1 g carbs"}
+  t27: {faithful: false, borderline: true, note: "anxiety-adherence supported; 'chewing reduces premature satiety' is an unsupported clinical claim"}
+  t30: {faithful: true, note: "150 ml, Lima dishes, packaged fruit: all in sources"}
+  t31: {faithful: true, note: "IMC 35-39.9 + OSA recommendation and pneumology evaluation both in EsSalud chunks"}
+  t34: {faithful: true, note: "HTN resistance criterion and pre-op cardiology evaluation both in EsSalud chunks"}
+  t37: {faithful: true, note: "multidisciplinary criterion, socioeconomic status, education, patient decision all listed"}
+  t39: {faithful: false, note: "'one slice max at lunch or dinner' misreads MINSA (rice OR noodles OR bread, up to 2 breads at breakfast); fiber claim unsupported"}
+  t41: {faithful: true, borderline: true, note: "packaged fruit/juice claims supported; 'frozen fruit' is an unsupported aside"}
+  t44: {faithful: true, note: "processed-food definition and 'moderation' both MINSA"}
+  t45: {faithful: true, note: "correctly says pregnancy timing is not covered; fish twice/week for CV risk is in MINSA"}
+  t46: {faithful: false, note: "hair-loss cause cited to an unrelated EsSalud chunk"}
+  t47: {faithful: false, note: "out of scope: invents a 'minimum post-op time' and 'consolidate weight first' rule"}
+  t50: {faithful: true, note: "says sick-leave is not covered; only generic advice"}

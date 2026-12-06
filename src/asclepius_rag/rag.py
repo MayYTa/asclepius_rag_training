@@ -15,7 +15,7 @@ from typing import Any
 
 from asclepius_rag.config import Settings, get_settings
 from asclepius_rag.generation import LLM, build_messages, fallback_answer, make_llm
-from asclepius_rag.guardrails import check_guardrails
+from asclepius_rag.guardrails.classifier import SafetyGate, make_safety_gate
 from asclepius_rag.patient import PatientProfile
 from asclepius_rag.retrieval import RetrievalResult, Retriever
 from asclepius_rag.retrieval.hybrid import Mode
@@ -51,6 +51,7 @@ class RAGResponse:
     sources: list[SourceRef] = field(default_factory=list)
     cited: list[int] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
+    safety: dict[str, Any] = field(default_factory=dict)  # audit: what each layer decided
     retrieval: RetrievalResult | None = field(default=None, repr=False)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,16 +71,19 @@ class RAGResponse:
             "sources": [asdict(s) for s in self.sources],
             "cited": self.cited,
             "timings": self.timings,
+            "safety": self.safety,
         }
 
 
 class AsclepiusRAG:
     def __init__(self, settings: Settings | None = None, retriever: Retriever | None = None,
-                 llm: LLM | None = None, retrieval_mode: Mode = "hybrid") -> None:
+                 llm: LLM | None = None, retrieval_mode: Mode | None = None,
+                 gate: SafetyGate | None = None) -> None:
         self.settings = settings or get_settings()
         self.retriever = retriever or Retriever(self.settings)
         self.llm = llm or make_llm(self.settings)
-        self.retrieval_mode = retrieval_mode
+        self.retrieval_mode: Mode = retrieval_mode or self.settings.retrieval_mode  # type: ignore[assignment]
+        self.gate = gate or make_safety_gate(self.settings)
 
     def ask(self, question: str, patient: PatientProfile | None = None,
             meal_volume_ml: float | None = None) -> RAGResponse:
@@ -93,12 +97,16 @@ class AsclepiusRAG:
         )
         t0 = time.perf_counter()
 
-        # 1. Guardrails: deterministic, before anything reaches the model.
-        guard = check_guardrails(question, patient.max_meal_volume_ml, meal_volume_ml)
+        # 1. Safety gate: regex rules + LLM classifier, before retrieval and generation.
+        decision = self.gate.check(question, patient.max_meal_volume_ml, meal_volume_ml)
+        safety = {"regex": decision.regex, "llm": decision.llm, "reason": decision.llm_reason,
+                  "error": decision.llm_error}
+        guard = decision.result
         if guard:
             return RAGResponse(guard.answer, guard.tone, guard.badge, "guardrail",
-                               guardrail=guard.kind,
-                               timings={"total_s": time.perf_counter() - t0})
+                               guardrail=guard.kind, safety=safety,
+                               timings={"guard_s": decision.latency_s,
+                                        "total_s": time.perf_counter() - t0})
 
         # 2. Retrieval
         t1 = time.perf_counter()
@@ -109,7 +117,7 @@ class AsclepiusRAG:
                       r.chunk.page_start, r.chunk.url, r.chunk.kind)
             for n, r in enumerate(contexts, start=1)
         ]
-        timings = {"retrieval_s": time.perf_counter() - t1}
+        timings = {"guard_s": decision.latency_s, "retrieval_s": time.perf_counter() - t1}
 
         # 3. Generation, with the MVP's template answer as a fallback on any failure.
         messages = build_messages(question, contexts, patient)
@@ -126,7 +134,7 @@ class AsclepiusRAG:
                 retrieval_mode=self.retrieval_mode,
                 notice=f"No se pudo usar {self.llm.provider} ({exc}); se usó respaldo RAG local.",
                 sources=sources[:2], cited=[1, 2][: len(sources)], timings=timings,
-                retrieval=retrieval,
+                safety=safety, retrieval=retrieval,
             )
 
         timings["generation_s"] = out.latency_s
@@ -135,6 +143,10 @@ class AsclepiusRAG:
         return RAGResponse(
             out.text, badge=f"{out.provider} · {out.model}", llm_mode=out.provider,
             model=out.model, retrieval_mode=self.retrieval_mode,
-            notice="Respuesta truncada por límite de tokens." if out.truncated else None,
-            sources=sources, cited=cited, timings=timings, retrieval=retrieval,
+            notice=" ".join(n for n in (
+                "Respuesta truncada por límite de tokens." if out.truncated else "",
+                f"Búsqueda degradada: {retrieval.degraded}." if retrieval.degraded else "",
+            ) if n) or None,
+            sources=sources, cited=cited, timings=timings, safety=safety,
+            retrieval=retrieval,
         )
