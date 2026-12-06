@@ -32,9 +32,9 @@ class Settings:
     )
 
     ollama_host: str = field(default_factory=lambda: _env("OLLAMA_HOST", "http://localhost:11434"))
-    ollama_model: str = field(default_factory=lambda: _env("OLLAMA_MODEL", "qwen3:4b"))
+    ollama_model: str = field(default_factory=lambda: _env("OLLAMA_MODEL", "qwen3.5:4b"))
     ollama_embed_model: str = field(
-        default_factory=lambda: _env("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+        default_factory=lambda: _env("OLLAMA_EMBED_MODEL", "bge-m3")
     )
 
     groq_api_key: str = field(default_factory=lambda: _env("GROQ_API_KEY", ""))

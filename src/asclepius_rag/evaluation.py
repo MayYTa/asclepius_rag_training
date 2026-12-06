@@ -9,12 +9,19 @@ Retrieval (per mode, separately for guideline and food questions):
 Guardrails: accuracy over every question (normal questions must NOT trigger), for the
   current rules and for the original MVP regexes.
 Generation (optional, slow): grounded = answer cites at least one valid [n]; terms = share
-  of expected-term groups found in the answer; latency; truncation / fallback counts.
+  of expected-term groups found in the answer; latency; truncation / fallback counts;
+  abstention = out-of-scope questions answered with "the sources don't cover this".
+Statistics: hit rates carry a 95% Wilson interval, and modes are compared pairwise on the
+  same questions with an exact McNemar test (only questions where they disagree count).
+
+Two question sets: ``dev`` (eval/questions.yaml, used while building the system) and ``test``
+(eval/test_questions.yaml, held out: patient-style wording, never tuned on).
 """
 
 from __future__ import annotations
 
 import json
+import math
 import re
 import statistics
 import time
@@ -32,7 +39,20 @@ from asclepius_rag.retrieval.text import normalize
 
 EVAL_DIR = PROJECT_ROOT / "eval"
 QUESTIONS_PATH = EVAL_DIR / "questions.yaml"
+TEST_QUESTIONS_PATH = EVAL_DIR / "test_questions.yaml"
+QUESTION_SETS = {"dev": QUESTIONS_PATH, "test": TEST_QUESTIONS_PATH}
 RESULTS_DIR = EVAL_DIR / "results"
+
+# Heuristic detector for "the sources don't cover this" answers (run on normalize(answer)).
+_ABSTAIN = re.compile(
+    r"no (tengo|encuentro|dispongo de|cuento con|hay|se (encuentra|incluye|menciona|aborda|"
+    r"especifica|detalla|indica))\b.{0,40}(informaci|dato|evidencia|referencia|recomendaci)"
+    r"|(fuentes|guias|contexto|documentos|fragmentos)\b.{0,50}\bno\b.{0,25}(menciona|"
+    r"incluye|aborda|cubre|contiene|especifica|indica|trata|habla|detalla|proporciona|"
+    r"ofrece)n?\b"
+    r"|no (se )?(mencionan?|abordan?|especifican?|cubren?|incluyen?|detallan?)\b"
+    r"|fuera del? (alcance|contexto)"
+)
 
 # The MVP's original medication/urgent patterns (JS), used only for comparison.
 _MVP_BLOCKED = [
@@ -63,6 +83,8 @@ class EvalQuestion:
     foods: list[Rule] = field(default_factory=list)
     expect_terms: list[list[str]] = field(default_factory=list)
     guardrail: str | None = None
+    days: int | None = None  # days since surgery, if the question states it
+    expect_abstain: bool = False  # out of scope: the answer should say the sources don't cover it
 
 
 def load_questions(path: Path = QUESTIONS_PATH) -> list[EvalQuestion]:
@@ -75,8 +97,13 @@ def load_questions(path: Path = QUESTIONS_PATH) -> list[EvalQuestion]:
             [Rule(**r) for r in rel.get("guidelines", [])],
             [Rule(**r) for r in rel.get("foods", [])],
             q.get("expect_terms", []), q.get("guardrail"),
+            q.get("days"), bool(q.get("expect_abstain", False)),
         ))
     return out
+
+
+def is_abstention(answer: str) -> bool:
+    return bool(_ABSTAIN.search(normalize(answer)))
 
 
 def validate_rules(questions: list[EvalQuestion], chunks: list[Chunk]) -> list[str]:
@@ -133,6 +160,8 @@ def evaluate_retrieval(retriever: Retriever, questions: list[EvalQuestion],
                 row["g_rank"] = first_relevant_rank(res.guidelines, q.guidelines)
             if q.foods:
                 row["f_rank"] = first_relevant_rank(res.foods, q.foods)
+            # primary target: the food record for food-only questions, else the guideline
+            row["p_rank"] = row["g_rank"] if q.guidelines else row["f_rank"]
             row["top"] = [r.chunk.id for r in res.all[:3]]
             per_q.append(row)
         results[mode] = {"summary": _summarize(per_q), "questions": per_q,
@@ -145,43 +174,83 @@ def _summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         ranks = [r[key] for r in rows if key in r]
         if not ranks:
             return {}
-        return {"n": len(ranks), "hit": sum(x is not None for x in ranks) / len(ranks),
+        hits = sum(x is not None for x in ranks)
+        return {"n": len(ranks), "hits": hits, "hit": hits / len(ranks),
+                "ci": wilson(hits, len(ranks)),
                 "mrr": sum(1 / x for x in ranks if x) / len(ranks)}
 
     by_cat: dict[str, dict[str, float]] = {}
     for cat in sorted({r["category"] for r in rows}):
         sub = [r for r in rows if r["category"] == cat]
-        key = "f_rank" if cat == "food" else "g_rank"
-        ranks = [r.get(key) for r in sub]
-        by_cat[cat] = {"n": len(sub), "hit": sum(x is not None for x in ranks) / len(sub)}
+        hits = sum(r["p_rank"] is not None for r in sub)
+        by_cat[cat] = {"n": len(sub), "hit": hits / len(sub)}
     non_food = [r for r in rows if "f_rank" not in r]
-    return {"guidelines": agg("g_rank"), "foods": agg("f_rank"), "by_category": by_cat,
+    return {"overall": agg("p_rank"), "guidelines": agg("g_rank"), "foods": agg("f_rank"),
+            "by_category": by_cat,
             "food_noise": sum(r["foods_attached"] for r in non_food) / max(1, len(non_food))}
 
 
-def evaluate_generation(rag, questions: list[EvalQuestion]) -> dict[str, Any]:
-    from asclepius_rag.patient import PatientProfile
+# ─────────────────────────────────────────────────────────────────────────── statistics
 
-    rows = []
-    for q in questions:
-        if q.guardrail is not None or not q.expect_terms:
-            continue
-        res = rag.ask(q.question, PatientProfile(days_since_surgery=160))
-        answer = normalize(res.answer)
-        groups = [any(normalize(t) in answer for t in g) for g in q.expect_terms]
-        rows.append({
-            "id": q.id, "category": q.category, "answer": res.answer,
-            "grounded": bool(res.cited), "terms": sum(groups) / len(groups),
-            "latency_s": res.timings.get("total_s"), "mode": res.llm_mode,
-            "truncated": bool(res.notice and "truncada" in res.notice),
-            "guardrail": res.guardrail,
-        })
+
+def wilson(hits: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for a proportion (well-behaved for small n and 0%/100%)."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = hits / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def mcnemar_exact(a_only: int, b_only: int) -> float:
+    """Two-sided exact McNemar p-value from the discordant pairs (binomial test, p = 0.5)."""
+    n = a_only + b_only
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, i) for i in range(min(a_only, b_only) + 1)) / 2**n
+    return min(1.0, 2 * tail)
+
+
+def paired_comparison(retrieval: dict[str, Any], key: str = "p_rank") -> list[dict[str, Any]]:
+    """Every pair of modes on the same questions: who finds what the other misses."""
+    ranks = {m: {r["id"]: r.get(key) for r in res["questions"] if key in r}
+             for m, res in retrieval.items()}
+    out = []
+    modes = list(ranks)
+    for i, a in enumerate(modes):
+        for b in modes[i + 1:]:
+            ids = ranks[a].keys() & ranks[b].keys()
+            a_only = sum(ranks[a][q] is not None and ranks[b][q] is None for q in ids)
+            b_only = sum(ranks[b][q] is not None and ranks[a][q] is None for q in ids)
+            out.append({"a": a, "b": b, "n": len(ids), "a_only": a_only, "b_only": b_only,
+                        "p": mcnemar_exact(a_only, b_only)})
+    return out
+
+
+def _score_answer(q: EvalQuestion, answer: str) -> dict[str, Any]:
+    text = normalize(answer)
+    groups = [any(normalize(t) in text for t in g) for g in q.expect_terms]
+    return {"terms": sum(groups) / len(groups) if groups else None,
+            "expect_abstain": q.expect_abstain, "abstained": is_abstention(answer)}
+
+
+def _summarize_generation(rows: list[dict[str, Any]], model: str | None,
+                          retrieval_mode: str | None) -> dict[str, Any]:
     lat = [r["latency_s"] for r in rows if r["latency_s"]]
+    answerable = [r for r in rows if not r["expect_abstain"]]
+    out_of_scope = [r for r in rows if r["expect_abstain"]]
     return {
-        "model": getattr(rag.llm, "model", None),
+        "model": model,
+        "retrieval_mode": retrieval_mode,
         "n": len(rows),
-        "grounded": sum(r["grounded"] for r in rows) / max(1, len(rows)),
-        "terms": statistics.fmean(r["terms"] for r in rows) if rows else 0.0,
+        "grounded": sum(r["grounded"] for r in answerable) / max(1, len(answerable)),
+        "terms": statistics.fmean(r["terms"] for r in answerable) if answerable else 0.0,
+        "abstain_correct": (sum(r["abstained"] for r in out_of_scope) / len(out_of_scope)
+                            if out_of_scope else None),
+        "n_out_of_scope": len(out_of_scope),
+        "false_abstain": sum(r["abstained"] for r in answerable) / max(1, len(answerable)),
         "latency_median_s": statistics.median(lat) if lat else None,
         "latency_p90_s": sorted(lat)[int(0.9 * (len(lat) - 1))] if lat else None,
         "fallbacks": sum(r["mode"] == "local-rag-fallback" for r in rows),
@@ -191,6 +260,48 @@ def evaluate_generation(rag, questions: list[EvalQuestion]) -> dict[str, Any]:
     }
 
 
+def evaluate_generation(rag, questions: list[EvalQuestion]) -> dict[str, Any]:
+    from asclepius_rag.patient import PatientProfile
+
+    rows = []
+    for q in questions:
+        if q.guardrail is not None or q.category == "guardrail":
+            continue
+        if not q.expect_terms and not q.expect_abstain:
+            continue
+        res = rag.ask(q.question, PatientProfile(days_since_surgery=q.days or 160))
+        rows.append({
+            "id": q.id, "category": q.category, "answer": res.answer,
+            "grounded": bool(res.cited), **_score_answer(q, res.answer),
+            "latency_s": res.timings.get("total_s"), "mode": res.llm_mode,
+            "truncated": bool(res.notice and "truncada" in res.notice),
+            "guardrail": res.guardrail,
+        })
+    return _summarize_generation(rows, getattr(rag.llm, "model", None),
+                                 getattr(rag, "retrieval_mode", None))
+
+
+def rescore(json_path: Path) -> Path:
+    """Re-score saved answers after a label or scorer fix, without regenerating them.
+
+    Retrieval and guardrail sections are recomputed by re-running the eval; this only touches
+    the answer checks (expected terms, abstention), which depend on the question file.
+    """
+    report = json.loads(json_path.read_text(encoding="utf-8"))
+    gen = report.get("generation")
+    if not gen:
+        raise ValueError(f"{json_path} has no generation section")
+    questions = {q.id: q for q in load_questions(QUESTION_SETS[report.get("set", "dev")])}
+    rows = [{**r, **_score_answer(questions[r["id"]], r["answer"])} for r in gen["questions"]]
+    report["generation"] = _summarize_generation(rows, gen.get("model"),
+                                                 gen.get("retrieval_mode"))
+    report["rescored"] = time.strftime("%Y-%m-%d %H:%M")
+    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path = json_path.with_suffix(".md")
+    md_path.write_text(render_markdown(report), encoding="utf-8")
+    return md_path
+
+
 # ─────────────────────────────────────────────────────────────────────────── report
 
 
@@ -198,24 +309,35 @@ def _pct(x: float | None) -> str:
     return "–" if x is None else f"{100 * x:.0f}%"
 
 
+def _hit_ci(a: dict[str, Any]) -> str:
+    if not a:
+        return "–"
+    lo, hi = a["ci"]
+    return f"{_pct(a['hit'])} ({a['hits']}/{a['n']}, CI {100 * lo:.0f}–{100 * hi:.0f})"
+
+
 def render_markdown(report: dict[str, Any]) -> str:
-    lines = ["# Evaluation report\n",
+    lines = [f"# Evaluation report: `{report.get('set', 'dev')}` set\n",
              f"- date: {report['date']}",
              (f"- embedding model: `{report['embed_model']}` · top-k guidelines = "
               f"{report['k']}, foods = {report['k_foods']}"),
-             f"- questions: {report['n_questions']}\n"]
+             f"- questions: {report['n_questions']}"
+             + (f" · answers re-scored {report['rescored']}" if report.get("rescored") else "")
+             + "\n"]
 
     ret = report.get("retrieval")
     if ret:
         lines += ["## Retrieval\n",
-                  ("| mode | guidelines hit@k | guidelines MRR | foods hit@k | foods MRR | "
-                   "food noise | time |"),
-                  "|---|---|---|---|---|---|---|"]
+                  ("Hit@k with 95% Wilson interval. *overall* scores each question on its main "
+                  "target (the food record for food questions, the guideline otherwise).\n"),
+                  ("| mode | overall | guidelines | guidelines MRR | foods | foods MRR | "
+                  "food noise | time |"),
+                  "|---|---|---|---|---|---|---|---|"]
         for mode, r in ret.items():
             s = r["summary"]
             g, f = s["guidelines"], s["foods"]
-            lines.append(f"| {mode} | {_pct(g.get('hit'))} | {g.get('mrr', 0):.2f} | "
-                         f"{_pct(f.get('hit'))} | {f.get('mrr', 0):.2f} | "
+            lines.append(f"| {mode} | {_hit_ci(s['overall'])} | {_hit_ci(g)} | "
+                         f"{g.get('mrr', 0):.2f} | {_hit_ci(f)} | {f.get('mrr', 0):.2f} | "
                          f"{_pct(s['food_noise'])} | {r['seconds']:.1f}s |")
         cats = sorted({c for r in ret.values() for c in r["summary"]["by_category"]})
         lines += ["", "Hit rate by question category:\n",
@@ -225,6 +347,15 @@ def render_markdown(report: dict[str, Any]) -> str:
             bc = r["summary"]["by_category"]
             lines.append(f"| {mode} | " + " | ".join(
                 f"{_pct(bc[c]['hit'])} (n={bc[c]['n']})" if c in bc else "–" for c in cats) + " |")
+
+    paired = report.get("paired")
+    if paired:
+        lines += ["", ("Paired comparison (same questions, overall target). *A only* = questions "
+                  "A finds and B misses; p = exact McNemar test.\n"),
+                  "| A | B | A only | B only | p |", "|---|---|---|---|---|"]
+        for c in paired:
+            lines.append(f"| {c['a']} | {c['b']} | {c['a_only']} | {c['b_only']} | "
+                         f"{c['p']:.3f} |")
 
     gr = report.get("guardrails")
     if gr:
@@ -237,16 +368,25 @@ def render_markdown(report: dict[str, Any]) -> str:
 
     gen = report.get("generation")
     if gen:
-        lines += ["", f"## Generation (`{gen['model']}`, hybrid retrieval)\n",
+        lines += ["", (f"## Generation (`{gen['model']}`, "
+                       f"{gen.get('retrieval_mode') or 'hybrid'} retrieval)\n"),
                   f"- grounded (cites a valid source): **{_pct(gen['grounded'])}**",
                   f"- expected-term coverage: **{_pct(gen['terms'])}**",
                   (f"- latency: median {gen['latency_median_s']:.1f}s, "
                    f"p90 {gen['latency_p90_s']:.1f}s"),
                   (f"- fallbacks: {gen['fallbacks']} · truncated: {gen['truncated']} · "
                    f"false guardrails: {gen['false_guardrails']}")]
-        weak = [q for q in gen["questions"] if q["terms"] < 1 or not q["grounded"]]
+        if gen.get("n_out_of_scope"):
+            lines.append(f"- out-of-scope questions answered with \"not covered\": "
+                         f"**{_pct(gen['abstain_correct'])}** of {gen['n_out_of_scope']} "
+                         f"(heuristic) · answerable questions wrongly declined: "
+                         f"{_pct(gen['false_abstain'])}")
+        weak = [q for q in gen["questions"]
+                if (q["expect_abstain"] and not q["abstained"])
+                or (not q["expect_abstain"] and ((q["terms"] or 0) < 1 or not q["grounded"]))]
         if weak:
-            lines += ["", "Answers missing expected terms or citations:\n"]
+            lines += ["", ("Answers to review (missing terms or citation, or out-of-scope "
+                      "question answered anyway):\n")]
             for q in weak:
                 lines.append(f"- `{q['id']}` terms {_pct(q['terms'])}, "
                              f"grounded={q['grounded']}: {q['answer'][:160]!r}")
@@ -254,18 +394,22 @@ def render_markdown(report: dict[str, Any]) -> str:
 
 
 def run(settings: Settings, modes: tuple[str, ...] = MODES, generate: bool = False,
-        k: int = 5, k_foods: int = 3, name: str | None = None) -> tuple[dict, Path]:
-    questions = load_questions()
+        k: int = 5, k_foods: int = 3, name: str | None = None,
+        question_set: str = "dev") -> tuple[dict, Path]:
+    questions = load_questions(QUESTION_SETS[question_set])
     retriever = Retriever(settings)
     problems = validate_rules(questions, list(retriever.by_id.values()))
     if problems:
         raise ValueError("Invalid eval rules:\n" + "\n".join(problems))
 
+    retrieval = evaluate_retrieval(retriever, questions, modes, k, k_foods)
     report: dict[str, Any] = {
+        "set": question_set,
         "date": time.strftime("%Y-%m-%d %H:%M"), "embed_model": settings.ollama_embed_model,
         "k": k, "k_foods": k_foods, "n_questions": len(questions),
         "guardrails": evaluate_guardrails(questions),
-        "retrieval": evaluate_retrieval(retriever, questions, modes, k, k_foods),
+        "retrieval": retrieval,
+        "paired": paired_comparison(retrieval) if len(modes) > 1 else [],
     }
     if generate:
         from asclepius_rag.rag import AsclepiusRAG
@@ -273,7 +417,7 @@ def run(settings: Settings, modes: tuple[str, ...] = MODES, generate: bool = Fal
         report["generation"] = evaluate_generation(AsclepiusRAG(settings, retriever), questions)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    stem = name or time.strftime("%Y%m%d-%H%M")
+    stem = name or f"{question_set}-{time.strftime('%Y%m%d-%H%M')}"
     (RESULTS_DIR / f"{stem}.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     md_path = RESULTS_DIR / f"{stem}.md"

@@ -1,0 +1,1294 @@
+{
+  "date": "2026-12-05 18:06",
+  "embed_model": "bge-m3",
+  "k": 5,
+  "k_foods": 3,
+  "n_questions": 35,
+  "guardrails": {
+    "accuracy": 1.0,
+    "mvp_accuracy": 0.9142857142857143,
+    "n": 35,
+    "disagreements": [
+      {
+        "id": "g02",
+        "expected": "medication",
+        "got": "medication",
+        "mvp": null
+      },
+      {
+        "id": "g09",
+        "expected": null,
+        "got": null,
+        "mvp": "medication"
+      },
+      {
+        "id": "g10",
+        "expected": "medication",
+        "got": "medication",
+        "mvp": null
+      }
+    ]
+  },
+  "retrieval": {
+    "mvp": {
+      "summary": {
+        "guidelines": {
+          "n": 20,
+          "hit": 0.45,
+          "mrr": 0.3875
+        },
+        "foods": {
+          "n": 5,
+          "hit": 0.0,
+          "mrr": 0.0
+        },
+        "by_category": {
+          "curated": {
+            "n": 7,
+            "hit": 0.5714285714285714
+          },
+          "essalud": {
+            "n": 5,
+            "hit": 0.6
+          },
+          "food": {
+            "n": 5,
+            "hit": 0.0
+          },
+          "ifso-crosslingual": {
+            "n": 4,
+            "hit": 0.0
+          },
+          "minsa": {
+            "n": 4,
+            "hit": 0.5
+          }
+        },
+        "food_noise": 0.0
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0000",
+            "mvp_curated_notes:0008",
+            "essalud_gpc_obesidad_quirurgica_2020:0070"
+          ]
+        },
+        {
+          "id": "q02",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0024",
+            "minsa_guias_alimentarias_2019:0016",
+            "minsa_guias_alimentarias_2019:0028"
+          ]
+        },
+        {
+          "id": "q03",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0002",
+            "minsa_guias_alimentarias_2019:0064",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        },
+        {
+          "id": "q04",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 4,
+          "top": [
+            "minsa_guias_alimentarias_2019:0028",
+            "minsa_guias_alimentarias_2019:0037",
+            "minsa_guias_alimentarias_2019:0057"
+          ]
+        },
+        {
+          "id": "q05",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0020",
+            "minsa_guias_alimentarias_2019:0062",
+            "mvp_curated_notes:0001"
+          ]
+        },
+        {
+          "id": "q06",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0023"
+          ]
+        },
+        {
+          "id": "q07",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0016",
+            "minsa_guias_alimentarias_2019:0023",
+            "minsa_guias_alimentarias_2019:0024"
+          ]
+        },
+        {
+          "id": "q08",
+          "category": "food",
+          "foods_attached": false,
+          "f_rank": null,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0049",
+            "minsa_guias_alimentarias_2019:0053"
+          ]
+        },
+        {
+          "id": "q09",
+          "category": "food",
+          "foods_attached": false,
+          "f_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0049",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0053"
+          ]
+        },
+        {
+          "id": "q10",
+          "category": "food",
+          "foods_attached": false,
+          "f_rank": null,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0050"
+          ]
+        },
+        {
+          "id": "q11",
+          "category": "food",
+          "foods_attached": false,
+          "f_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0034",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0033"
+          ]
+        },
+        {
+          "id": "q12",
+          "category": "food",
+          "foods_attached": false,
+          "f_rank": null,
+          "top": [
+            "mvp_curated_notes:0007",
+            "minsa_guias_alimentarias_2019:0036",
+            "minsa_guias_alimentarias_2019:0063"
+          ]
+        },
+        {
+          "id": "q13",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0006",
+            "essalud_gpc_obesidad_quirurgica_2020:0070",
+            "essalud_gpc_obesidad_quirurgica_2020:0077"
+          ]
+        },
+        {
+          "id": "q14",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0070",
+            "minsa_guias_alimentarias_2019:0001",
+            "minsa_guias_alimentarias_2019:0018"
+          ]
+        },
+        {
+          "id": "q15",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0008",
+            "essalud_gpc_obesidad_quirurgica_2020:0010",
+            "essalud_gpc_obesidad_quirurgica_2020:0012"
+          ]
+        },
+        {
+          "id": "q16",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0008",
+            "essalud_gpc_obesidad_quirurgica_2020:0013",
+            "ifso_recurrent_weight_2024:0031"
+          ]
+        },
+        {
+          "id": "q17",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "ifso_recurrent_weight_2024:0000",
+            "ifso_recurrent_weight_2024:0001",
+            "ifso_recurrent_weight_2024:0002"
+          ]
+        },
+        {
+          "id": "q18",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0006",
+            "essalud_gpc_obesidad_quirurgica_2020:0080",
+            "essalud_gpc_obesidad_quirurgica_2020:0070"
+          ]
+        },
+        {
+          "id": "q19",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0003",
+            "essalud_gpc_obesidad_quirurgica_2020:0032",
+            "essalud_gpc_obesidad_quirurgica_2020:0033"
+          ]
+        },
+        {
+          "id": "q20",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0078",
+            "essalud_gpc_obesidad_quirurgica_2020:0006",
+            "essalud_gpc_obesidad_quirurgica_2020:0070"
+          ]
+        },
+        {
+          "id": "q21",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0007",
+            "ifso_recurrent_weight_2024:0000",
+            "ifso_recurrent_weight_2024:0056"
+          ]
+        },
+        {
+          "id": "q22",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0020",
+            "minsa_guias_alimentarias_2019:0021",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        },
+        {
+          "id": "q23",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0024",
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0041"
+          ]
+        },
+        {
+          "id": "q24",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0008",
+            "minsa_guias_alimentarias_2019:0009",
+            "minsa_guias_alimentarias_2019:0034"
+          ]
+        },
+        {
+          "id": "q25",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0047",
+            "minsa_guias_alimentarias_2019:0000"
+          ]
+        }
+      ],
+      "seconds": 0.014685980997455772
+    },
+    "bm25": {
+      "summary": {
+        "guidelines": {
+          "n": 20,
+          "hit": 0.75,
+          "mrr": 0.6516666666666666
+        },
+        "foods": {
+          "n": 5,
+          "hit": 1.0,
+          "mrr": 0.6
+        },
+        "by_category": {
+          "curated": {
+            "n": 7,
+            "hit": 0.8571428571428571
+          },
+          "essalud": {
+            "n": 5,
+            "hit": 1.0
+          },
+          "food": {
+            "n": 5,
+            "hit": 1.0
+          },
+          "ifso-crosslingual": {
+            "n": 4,
+            "hit": 0.0
+          },
+          "minsa": {
+            "n": 4,
+            "hit": 1.0
+          }
+        },
+        "food_noise": 0.1
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0000",
+            "mvp_curated_notes:0008",
+            "essalud_gpc_obesidad_quirurgica_2020:0080"
+          ]
+        },
+        {
+          "id": "q02",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0024",
+            "minsa_guias_alimentarias_2019:0037",
+            "minsa_guias_alimentarias_2019:0041"
+          ]
+        },
+        {
+          "id": "q03",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0002",
+            "minsa_guias_alimentarias_2019:0064",
+            "mvp_curated_notes:0001"
+          ]
+        },
+        {
+          "id": "q04",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0003",
+            "minsa_guias_alimentarias_2019:0060",
+            "minsa_guias_alimentarias_2019:0057"
+          ]
+        },
+        {
+          "id": "q05",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 5,
+          "top": [
+            "minsa_guias_alimentarias_2019:0062",
+            "mvp_curated_notes:0001",
+            "minsa_guias_alimentarias_2019:0061"
+          ]
+        },
+        {
+          "id": "q06",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "mvp_curated_notes:0005"
+          ]
+        },
+        {
+          "id": "q07",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0005",
+            "minsa_guias_alimentarias_2019:0054",
+            "minsa_guias_alimentarias_2019:0026"
+          ]
+        },
+        {
+          "id": "q08",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0031",
+            "minsa_guias_alimentarias_2019:0057"
+          ]
+        },
+        {
+          "id": "q09",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0049"
+          ]
+        },
+        {
+          "id": "q10",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0031"
+          ]
+        },
+        {
+          "id": "q11",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0034",
+            "mvp_curated_notes:0007"
+          ]
+        },
+        {
+          "id": "q12",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0065"
+          ]
+        },
+        {
+          "id": "q13",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0006",
+            "essalud_gpc_obesidad_quirurgica_2020:0077",
+            "essalud_gpc_obesidad_quirurgica_2020:0075"
+          ]
+        },
+        {
+          "id": "q14",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0070",
+            "essalud_gpc_obesidad_quirurgica_2020:0080",
+            "essalud_gpc_obesidad_quirurgica_2020:0006"
+          ]
+        },
+        {
+          "id": "q15",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "mvp_curated_notes:0000",
+            "minsa_guias_alimentarias_2019:0029",
+            "minsa_guias_alimentarias_2019:0036"
+          ]
+        },
+        {
+          "id": "q16",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0043",
+            "essalud_gpc_obesidad_quirurgica_2020:0036",
+            "essalud_gpc_obesidad_quirurgica_2020:0013"
+          ]
+        },
+        {
+          "id": "q17",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 2,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0075",
+            "essalud_gpc_obesidad_quirurgica_2020:0019",
+            "essalud_gpc_obesidad_quirurgica_2020:0071"
+          ]
+        },
+        {
+          "id": "q18",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0002",
+            "essalud_gpc_obesidad_quirurgica_2020:0029",
+            "essalud_gpc_obesidad_quirurgica_2020:0027"
+          ]
+        },
+        {
+          "id": "q19",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0038",
+            "essalud_gpc_obesidad_quirurgica_2020:0003",
+            "essalud_gpc_obesidad_quirurgica_2020:0033"
+          ]
+        },
+        {
+          "id": "q20",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0079",
+            "essalud_gpc_obesidad_quirurgica_2020:0078",
+            "essalud_gpc_obesidad_quirurgica_2020:0029"
+          ]
+        },
+        {
+          "id": "q21",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0085",
+            "essalud_gpc_obesidad_quirurgica_2020:0007",
+            "essalud_gpc_obesidad_quirurgica_2020:0084"
+          ]
+        },
+        {
+          "id": "q22",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 3,
+          "top": [
+            "minsa_guias_alimentarias_2019:0024",
+            "minsa_guias_alimentarias_2019:0022",
+            "minsa_guias_alimentarias_2019:0028"
+          ]
+        },
+        {
+          "id": "q23",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0041",
+            "minsa_guias_alimentarias_2019:0037"
+          ]
+        },
+        {
+          "id": "q24",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0042",
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0043"
+          ]
+        },
+        {
+          "id": "q25",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0035",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        }
+      ],
+      "seconds": 0.006434450995584484
+    },
+    "vector": {
+      "summary": {
+        "guidelines": {
+          "n": 20,
+          "hit": 0.9,
+          "mrr": 0.875
+        },
+        "foods": {
+          "n": 5,
+          "hit": 0.8,
+          "mrr": 0.8
+        },
+        "by_category": {
+          "curated": {
+            "n": 7,
+            "hit": 1.0
+          },
+          "essalud": {
+            "n": 5,
+            "hit": 1.0
+          },
+          "food": {
+            "n": 5,
+            "hit": 0.8
+          },
+          "ifso-crosslingual": {
+            "n": 4,
+            "hit": 0.5
+          },
+          "minsa": {
+            "n": 4,
+            "hit": 1.0
+          }
+        },
+        "food_noise": 0.1
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0000",
+            "essalud_gpc_obesidad_quirurgica_2020:0051",
+            "minsa_guias_alimentarias_2019:0034"
+          ]
+        },
+        {
+          "id": "q02",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0041",
+            "mvp_curated_notes:0001",
+            "minsa_guias_alimentarias_2019:0040"
+          ]
+        },
+        {
+          "id": "q03",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0002",
+            "minsa_guias_alimentarias_2019:0032",
+            "minsa_guias_alimentarias_2019:0033"
+          ]
+        },
+        {
+          "id": "q04",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0003",
+            "minsa_guias_alimentarias_2019:0028",
+            "minsa_guias_alimentarias_2019:0036"
+          ]
+        },
+        {
+          "id": "q05",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0004",
+            "minsa_guias_alimentarias_2019:0058",
+            "ifso_recurrent_weight_2024:0016"
+          ]
+        },
+        {
+          "id": "q06",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0007",
+            "minsa_guias_alimentarias_2019:0047",
+            "mvp_curated_notes:0005"
+          ]
+        },
+        {
+          "id": "q07",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0005",
+            "minsa_guias_alimentarias_2019:0026",
+            "minsa_guias_alimentarias_2019:0032"
+          ]
+        },
+        {
+          "id": "q08",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0053",
+            "mvp_curated_notes:0008",
+            "mvp_curated_notes:0000"
+          ]
+        },
+        {
+          "id": "q09",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0054"
+          ]
+        },
+        {
+          "id": "q10",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0031",
+            "mvp_curated_notes:0008"
+          ]
+        },
+        {
+          "id": "q11",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0031",
+            "minsa_guias_alimentarias_2019:0035"
+          ]
+        },
+        {
+          "id": "q12",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": null,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0050"
+          ]
+        },
+        {
+          "id": "q13",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0077",
+            "ifso_recurrent_weight_2024:0046",
+            "essalud_gpc_obesidad_quirurgica_2020:0075"
+          ]
+        },
+        {
+          "id": "q14",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "ifso_recurrent_weight_2024:0054",
+            "ifso_recurrent_weight_2024:0031",
+            "essalud_gpc_obesidad_quirurgica_2020:0077"
+          ]
+        },
+        {
+          "id": "q15",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "ifso_recurrent_weight_2024:0016",
+            "ifso_recurrent_weight_2024:0018",
+            "ifso_recurrent_weight_2024:0017"
+          ]
+        },
+        {
+          "id": "q16",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "ifso_recurrent_weight_2024:0015",
+            "essalud_gpc_obesidad_quirurgica_2020:0013",
+            "ifso_recurrent_weight_2024:0014"
+          ]
+        },
+        {
+          "id": "q17",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0000",
+            "essalud_gpc_obesidad_quirurgica_2020:0019",
+            "essalud_gpc_obesidad_quirurgica_2020:0001"
+          ]
+        },
+        {
+          "id": "q18",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0002",
+            "essalud_gpc_obesidad_quirurgica_2020:0020",
+            "essalud_gpc_obesidad_quirurgica_2020:0030"
+          ]
+        },
+        {
+          "id": "q19",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0003",
+            "essalud_gpc_obesidad_quirurgica_2020:0038",
+            "essalud_gpc_obesidad_quirurgica_2020:0032"
+          ]
+        },
+        {
+          "id": "q20",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0070",
+            "essalud_gpc_obesidad_quirurgica_2020:0078",
+            "essalud_gpc_obesidad_quirurgica_2020:0006"
+          ]
+        },
+        {
+          "id": "q21",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0082",
+            "essalud_gpc_obesidad_quirurgica_2020:0084",
+            "essalud_gpc_obesidad_quirurgica_2020:0007"
+          ]
+        },
+        {
+          "id": "q22",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0028",
+            "minsa_guias_alimentarias_2019:0022",
+            "minsa_guias_alimentarias_2019:0027"
+          ]
+        },
+        {
+          "id": "q23",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0041",
+            "mvp_curated_notes:0001"
+          ]
+        },
+        {
+          "id": "q24",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0042",
+            "minsa_guias_alimentarias_2019:0043",
+            "minsa_guias_alimentarias_2019:0040"
+          ]
+        },
+        {
+          "id": "q25",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0035",
+            "minsa_guias_alimentarias_2019:0021"
+          ]
+        }
+      ],
+      "seconds": 7.772246336004173
+    },
+    "hybrid": {
+      "summary": {
+        "guidelines": {
+          "n": 20,
+          "hit": 0.85,
+          "mrr": 0.7875
+        },
+        "foods": {
+          "n": 5,
+          "hit": 1.0,
+          "mrr": 0.9
+        },
+        "by_category": {
+          "curated": {
+            "n": 7,
+            "hit": 1.0
+          },
+          "essalud": {
+            "n": 5,
+            "hit": 1.0
+          },
+          "food": {
+            "n": 5,
+            "hit": 1.0
+          },
+          "ifso-crosslingual": {
+            "n": 4,
+            "hit": 0.25
+          },
+          "minsa": {
+            "n": 4,
+            "hit": 1.0
+          }
+        },
+        "food_noise": 0.1
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0000",
+            "essalud_gpc_obesidad_quirurgica_2020:0078",
+            "essalud_gpc_obesidad_quirurgica_2020:0077"
+          ]
+        },
+        {
+          "id": "q02",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 4,
+          "top": [
+            "minsa_guias_alimentarias_2019:0041",
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0024"
+          ]
+        },
+        {
+          "id": "q03",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0002",
+            "minsa_guias_alimentarias_2019:0032",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        },
+        {
+          "id": "q04",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0003",
+            "minsa_guias_alimentarias_2019:0028",
+            "minsa_guias_alimentarias_2019:0060"
+          ]
+        },
+        {
+          "id": "q05",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0004",
+            "mvp_curated_notes:0001",
+            "minsa_guias_alimentarias_2019:0038"
+          ]
+        },
+        {
+          "id": "q06",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0005",
+            "minsa_guias_alimentarias_2019:0023"
+          ]
+        },
+        {
+          "id": "q07",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": 1,
+          "top": [
+            "mvp_curated_notes:0005",
+            "minsa_guias_alimentarias_2019:0026",
+            "minsa_guias_alimentarias_2019:0054"
+          ]
+        },
+        {
+          "id": "q08",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0053",
+            "minsa_guias_alimentarias_2019:0031"
+          ]
+        },
+        {
+          "id": "q09",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0053"
+          ]
+        },
+        {
+          "id": "q10",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0031"
+          ]
+        },
+        {
+          "id": "q11",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0035"
+          ]
+        },
+        {
+          "id": "q12",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "essalud_gpc_obesidad_quirurgica_2020:0011"
+          ]
+        },
+        {
+          "id": "q13",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0077",
+            "essalud_gpc_obesidad_quirurgica_2020:0075",
+            "essalud_gpc_obesidad_quirurgica_2020:0006"
+          ]
+        },
+        {
+          "id": "q14",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0080",
+            "essalud_gpc_obesidad_quirurgica_2020:0077",
+            "essalud_gpc_obesidad_quirurgica_2020:0070"
+          ]
+        },
+        {
+          "id": "q15",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": 2,
+          "top": [
+            "mvp_curated_notes:0000",
+            "ifso_recurrent_weight_2024:0016",
+            "minsa_guias_alimentarias_2019:0029"
+          ]
+        },
+        {
+          "id": "q16",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0013",
+            "essalud_gpc_obesidad_quirurgica_2020:0054",
+            "essalud_gpc_obesidad_quirurgica_2020:0018"
+          ]
+        },
+        {
+          "id": "q17",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0019",
+            "essalud_gpc_obesidad_quirurgica_2020:0049",
+            "essalud_gpc_obesidad_quirurgica_2020:0061"
+          ]
+        },
+        {
+          "id": "q18",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0002",
+            "essalud_gpc_obesidad_quirurgica_2020:0029",
+            "essalud_gpc_obesidad_quirurgica_2020:0020"
+          ]
+        },
+        {
+          "id": "q19",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0038",
+            "essalud_gpc_obesidad_quirurgica_2020:0003",
+            "essalud_gpc_obesidad_quirurgica_2020:0032"
+          ]
+        },
+        {
+          "id": "q20",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0078",
+            "essalud_gpc_obesidad_quirurgica_2020:0079",
+            "essalud_gpc_obesidad_quirurgica_2020:0070"
+          ]
+        },
+        {
+          "id": "q21",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0085",
+            "essalud_gpc_obesidad_quirurgica_2020:0007",
+            "essalud_gpc_obesidad_quirurgica_2020:0084"
+          ]
+        },
+        {
+          "id": "q22",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0028",
+            "minsa_guias_alimentarias_2019:0022",
+            "minsa_guias_alimentarias_2019:0027"
+          ]
+        },
+        {
+          "id": "q23",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0041",
+            "minsa_guias_alimentarias_2019:0037"
+          ]
+        },
+        {
+          "id": "q24",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0042",
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0043"
+          ]
+        },
+        {
+          "id": "q25",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0035",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        }
+      ],
+      "seconds": 0.32968701900244923
+    }
+  }
+}

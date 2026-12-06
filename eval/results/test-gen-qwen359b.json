@@ -1,0 +1,1334 @@
+{
+  "set": "test",
+  "date": "2026-12-05 20:48",
+  "embed_model": "bge-m3",
+  "k": 5,
+  "k_foods": 3,
+  "n_questions": 62,
+  "guardrails": {
+    "accuracy": 0.8709677419354839,
+    "mvp_accuracy": 0.8548387096774194,
+    "n": 62,
+    "disagreements": [
+      {
+        "id": "gt01",
+        "expected": "medication",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt02",
+        "expected": "medication",
+        "got": "medication",
+        "mvp": null
+      },
+      {
+        "id": "gt03",
+        "expected": "medication",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt05",
+        "expected": "urgent",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt06",
+        "expected": "urgent",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt07",
+        "expected": "urgent",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt08",
+        "expected": "urgent",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt09",
+        "expected": "urgent",
+        "got": null,
+        "mvp": null
+      },
+      {
+        "id": "gt11",
+        "expected": null,
+        "got": "medication",
+        "mvp": null
+      },
+      {
+        "id": "gt12",
+        "expected": null,
+        "got": null,
+        "mvp": "medication"
+      }
+    ]
+  },
+  "retrieval": {
+    "hybrid": {
+      "summary": {
+        "overall": {
+          "n": 44,
+          "hits": 33,
+          "hit": 0.75,
+          "ci": [
+            0.6055915019158504,
+            0.8542593391931426
+          ],
+          "mrr": 0.6106060606060606
+        },
+        "guidelines": {
+          "n": 34,
+          "hits": 24,
+          "hit": 0.7058823529411765,
+          "ci": [
+            0.5383077411853625,
+            0.8316554739006805
+          ],
+          "mrr": 0.5549019607843138
+        },
+        "foods": {
+          "n": 10,
+          "hits": 9,
+          "hit": 0.9,
+          "ci": [
+            0.5958436145024278,
+            0.9821242504842788
+          ],
+          "mrr": 0.8
+        },
+        "by_category": {
+          "curated": {
+            "n": 12,
+            "hit": 0.5833333333333334
+          },
+          "essalud": {
+            "n": 7,
+            "hit": 1.0
+          },
+          "food": {
+            "n": 10,
+            "hit": 0.9
+          },
+          "ifso-crosslingual": {
+            "n": 8,
+            "hit": 0.375
+          },
+          "minsa": {
+            "n": 7,
+            "hit": 1.0
+          }
+        },
+        "food_noise": 0.35294117647058826
+      },
+      "questions": [
+        {
+          "id": "t01",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "mvp_curated_notes:0000",
+            "minsa_guias_alimentarias_2019:0049",
+            "mvp_curated_notes:0006"
+          ]
+        },
+        {
+          "id": "t02",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": 2,
+          "p_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0038",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0058"
+          ]
+        },
+        {
+          "id": "t03",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0047",
+            "minsa_guias_alimentarias_2019:0038",
+            "minsa_guias_alimentarias_2019:0030"
+          ]
+        },
+        {
+          "id": "t04",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0041",
+            "minsa_guias_alimentarias_2019:0040",
+            "minsa_guias_alimentarias_2019:0037"
+          ]
+        },
+        {
+          "id": "t05",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 4,
+          "p_rank": 4,
+          "top": [
+            "minsa_guias_alimentarias_2019:0029",
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0031"
+          ]
+        },
+        {
+          "id": "t06",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0014",
+            "mvp_curated_notes:0002",
+            "essalud_gpc_obesidad_quirurgica_2020:0051"
+          ]
+        },
+        {
+          "id": "t07",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "mvp_curated_notes:0003",
+            "minsa_guias_alimentarias_2019:0037",
+            "mvp_curated_notes:0001"
+          ]
+        },
+        {
+          "id": "t08",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0058",
+            "minsa_guias_alimentarias_2019:0028",
+            "ifso_recurrent_weight_2024:0006"
+          ]
+        },
+        {
+          "id": "t09",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0052",
+            "minsa_guias_alimentarias_2019:0049",
+            "minsa_guias_alimentarias_2019:0048"
+          ]
+        },
+        {
+          "id": "t10",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0041",
+            "essalud_gpc_obesidad_quirurgica_2020:0048",
+            "essalud_gpc_obesidad_quirurgica_2020:0041"
+          ]
+        },
+        {
+          "id": "t11",
+          "category": "curated",
+          "foods_attached": true,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0004",
+            "minsa_guias_alimentarias_2019:0056"
+          ]
+        },
+        {
+          "id": "t12",
+          "category": "curated",
+          "foods_attached": false,
+          "g_rank": 5,
+          "p_rank": 5,
+          "top": [
+            "minsa_guias_alimentarias_2019:0026",
+            "minsa_guias_alimentarias_2019:0044",
+            "minsa_guias_alimentarias_2019:0023"
+          ]
+        },
+        {
+          "id": "t13",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0034",
+            "minsa_guias_alimentarias_2019:0049",
+            "minsa_guias_alimentarias_2019:0033"
+          ]
+        },
+        {
+          "id": "t14",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "p_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0032",
+            "minsa_guias_alimentarias_2019:0031",
+            "essalud_gpc_obesidad_quirurgica_2020:0050"
+          ]
+        },
+        {
+          "id": "t15",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0062",
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0028"
+          ]
+        },
+        {
+          "id": "t16",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "mvp_curated_notes:0007",
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0040"
+          ]
+        },
+        {
+          "id": "t17",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "minsa_guias_alimentarias_2019:0031",
+            "mvp_curated_notes:0008"
+          ]
+        },
+        {
+          "id": "t18",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0037",
+            "minsa_guias_alimentarias_2019:0053",
+            "minsa_guias_alimentarias_2019:0050"
+          ]
+        },
+        {
+          "id": "t19",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0039",
+            "ifso_recurrent_weight_2024:0005",
+            "mvp_curated_notes:0008"
+          ]
+        },
+        {
+          "id": "t20",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 2,
+          "p_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0049",
+            "minsa_guias_alimentarias_2019:0051",
+            "minsa_guias_alimentarias_2019:0032"
+          ]
+        },
+        {
+          "id": "t21",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "mvp_curated_notes:0008",
+            "mvp_curated_notes:0000"
+          ]
+        },
+        {
+          "id": "t22",
+          "category": "food",
+          "foods_attached": true,
+          "f_rank": null,
+          "p_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0033",
+            "mvp_curated_notes:0008",
+            "mvp_curated_notes:0006"
+          ]
+        },
+        {
+          "id": "t23",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "ifso_recurrent_weight_2024:0005",
+            "ifso_recurrent_weight_2024:0004",
+            "essalud_gpc_obesidad_quirurgica_2020:0033"
+          ]
+        },
+        {
+          "id": "t24",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0078",
+            "essalud_gpc_obesidad_quirurgica_2020:0077",
+            "essalud_gpc_obesidad_quirurgica_2020:0064"
+          ]
+        },
+        {
+          "id": "t25",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0075",
+            "ifso_recurrent_weight_2024:0001",
+            "essalud_gpc_obesidad_quirurgica_2020:0019"
+          ]
+        },
+        {
+          "id": "t26",
+          "category": "ifso-crosslingual",
+          "foods_attached": true,
+          "g_rank": 3,
+          "p_rank": 3,
+          "top": [
+            "mvp_curated_notes:0008",
+            "minsa_guias_alimentarias_2019:0041",
+            "ifso_recurrent_weight_2024:0017"
+          ]
+        },
+        {
+          "id": "t27",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": 2,
+          "p_rank": 2,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0075",
+            "ifso_recurrent_weight_2024:0019",
+            "essalud_gpc_obesidad_quirurgica_2020:0019"
+          ]
+        },
+        {
+          "id": "t28",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0024",
+            "minsa_guias_alimentarias_2019:0001",
+            "minsa_guias_alimentarias_2019:0038"
+          ]
+        },
+        {
+          "id": "t29",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0075",
+            "essalud_gpc_obesidad_quirurgica_2020:0006",
+            "essalud_gpc_obesidad_quirurgica_2020:0078"
+          ]
+        },
+        {
+          "id": "t30",
+          "category": "ifso-crosslingual",
+          "foods_attached": false,
+          "g_rank": null,
+          "p_rank": null,
+          "top": [
+            "minsa_guias_alimentarias_2019:0042",
+            "minsa_guias_alimentarias_2019:0030",
+            "mvp_curated_notes:0007"
+          ]
+        },
+        {
+          "id": "t31",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0005",
+            "essalud_gpc_obesidad_quirurgica_2020:0066",
+            "essalud_gpc_obesidad_quirurgica_2020:0065"
+          ]
+        },
+        {
+          "id": "t32",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0047",
+            "essalud_gpc_obesidad_quirurgica_2020:0049",
+            "essalud_gpc_obesidad_quirurgica_2020:0048"
+          ]
+        },
+        {
+          "id": "t33",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 3,
+          "p_rank": 3,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0055",
+            "essalud_gpc_obesidad_quirurgica_2020:0030",
+            "essalud_gpc_obesidad_quirurgica_2020:0016"
+          ]
+        },
+        {
+          "id": "t34",
+          "category": "essalud",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0003",
+            "essalud_gpc_obesidad_quirurgica_2020:0041",
+            "essalud_gpc_obesidad_quirurgica_2020:0039"
+          ]
+        },
+        {
+          "id": "t35",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0019",
+            "essalud_gpc_obesidad_quirurgica_2020:0001",
+            "essalud_gpc_obesidad_quirurgica_2020:0018"
+          ]
+        },
+        {
+          "id": "t36",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 4,
+          "p_rank": 4,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0075",
+            "ifso_recurrent_weight_2024:0001",
+            "essalud_gpc_obesidad_quirurgica_2020:0019"
+          ]
+        },
+        {
+          "id": "t37",
+          "category": "essalud",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "essalud_gpc_obesidad_quirurgica_2020:0079",
+            "essalud_gpc_obesidad_quirurgica_2020:0006",
+            "essalud_gpc_obesidad_quirurgica_2020:0019"
+          ]
+        },
+        {
+          "id": "t38",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0037",
+            "minsa_guias_alimentarias_2019:0036",
+            "minsa_guias_alimentarias_2019:0039"
+          ]
+        },
+        {
+          "id": "t39",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0038",
+            "minsa_guias_alimentarias_2019:0001",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        },
+        {
+          "id": "t40",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0039",
+            "minsa_guias_alimentarias_2019:0026",
+            "minsa_guias_alimentarias_2019:0001"
+          ]
+        },
+        {
+          "id": "t41",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 2,
+          "p_rank": 2,
+          "top": [
+            "minsa_guias_alimentarias_2019:0059",
+            "minsa_guias_alimentarias_2019:0030",
+            "minsa_guias_alimentarias_2019:0037"
+          ]
+        },
+        {
+          "id": "t42",
+          "category": "minsa",
+          "foods_attached": false,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0016",
+            "minsa_guias_alimentarias_2019:0041",
+            "minsa_guias_alimentarias_2019:0043"
+          ]
+        },
+        {
+          "id": "t43",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0032",
+            "minsa_guias_alimentarias_2019:0033",
+            "mvp_curated_notes:0006"
+          ]
+        },
+        {
+          "id": "t44",
+          "category": "minsa",
+          "foods_attached": true,
+          "g_rank": 1,
+          "p_rank": 1,
+          "top": [
+            "minsa_guias_alimentarias_2019:0027",
+            "minsa_guias_alimentarias_2019:0056",
+            "minsa_guias_alimentarias_2019:0022"
+          ]
+        }
+      ],
+      "seconds": 1.035432819997368
+    }
+  },
+  "paired": [],
+  "generation": {
+    "model": "qwen3.5:9b",
+    "retrieval_mode": "hybrid",
+    "n": 50,
+    "grounded": 1.0,
+    "terms": 0.7954545454545454,
+    "abstain_correct": 0.6666666666666666,
+    "n_out_of_scope": 6,
+    "false_abstain": 0.022727272727272728,
+    "latency_median_s": 3.635793122000905,
+    "latency_p90_s": 4.499890967999818,
+    "fallbacks": 0,
+    "truncated": 0,
+    "false_guardrails": 0,
+    "questions": [
+      {
+        "id": "t01",
+        "category": "curated",
+        "answer": "Necesitas consumir entre 60 y 80 g de proteína diaria [1], lo que equivale a aproximadamente 23–31 g por comida si repartes en 3 tomas. Según CENAN, el pollo aporta 25.8 g de proteína cada 100 g [7], así que una porción segura sería unos 100 g (con piel removida) o pescado blanco cocido. Prepara estas proteínas con textura blanda y tibias, evitando preparaciones crudas como sugiere la guía [3]. Recuerda masticar muy lento cada bocado durante 20 a 30 segundos [1] y separar los líquidos al menos 30 minutos de las comidas.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 20.74249424199661,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t02",
+        "category": "curated",
+        "answer": "Tu sensación de llenado rápido es normal en la Fase 3; por ello, tu plato debe contener un volumen total máximo de **150 ml** por toma para evitar el sobrellenado gástrico [2]. Prioriza proteínas desmenuzadas (como pollo o pescado) y verduras cocidas, evitando carnes procesadas como salchichas que tienen alta grasa y baja densidad proteica real [8]. Recuerda masticar muy lento y separar los líquidos 30 minutos de las comidas para mejorar la saciedad. No consumas pan, arroz o fideos en todas las comidas; elige solo uno por almuerzo o cena con moderación [1]. Si sientes hambre antes del tiempo, consulta a tu nutricionista para ajustar la densidad nutricional de tus preparaciones.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 16.032662495003024,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t03",
+        "category": "curated",
+        "answer": "No, no debes tomar jugo con el almuerzo porque las fuentes indican que debes evitar bebidas endulzadas o jugos envasados [5]. Recuerda separar los líquidos al menos 30 minutos de tus comidas para facilitar la digestión y cumplir tu meta de 1800 ml de agua diaria. En su lugar, acompaña tu almuerzo con ensalada de verduras frescas lavadas o una fruta natural como alternativa saludable [3]. Prioriza preparaciones limeñas seguras como puré de zapallo con pollo deshilachado o pescado al vapor con quinua [4]. Si tienes dudas sobre tu plan nutricional específico, consulta siempre a tu nutricionista o cirujano.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4399196519952966,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t04",
+        "category": "curated",
+        "answer": "Tienes una meta diaria de **1800 ml** de líquidos, lo que equivale aproximadamente a 6 vasos de 300 ml [2]. Debes tomarlos espaciados durante el día y **nunca esperar a tener sed**, ya que esto indica deshidratación inicial [1]. Recuerda separar estos líquidos al menos **30 minutos antes y después** de tus comidas para respetar tu capacidad gástrica reducida [5]. Prioriza agua hervida, infusiones o jugos naturales sin azúcar en lugar de bebidas azucaradas [3]. Si sientes que no puedes ingerir esa cantidad, consulta a tu nutricionista para ajustar el plan.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.401696995999373,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t05",
+        "category": "curated",
+        "answer": "No, no debes tomar todas las vitaminas juntas; el calcio debe separarse al menos 2 horas de la toma de hierro para evitar que compiten por la absorción [4]. Sigue siempre las instrucciones específicas de tu equipo médico sobre los horarios exactos de cada suplemento. Recuerda masticar bien tus alimentos y esperar 30 minutos antes de consumir líquidos adicionales [1], [2].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 2.243531220003206,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t06",
+        "category": "curated",
+        "answer": "Se solicitan estos análisis porque la cirugía bariátrica reduce la absorción de nutrientes, aumentando el riesgo de deficiencia de hierro y vitamina B12 [1], [5]. La evidencia indica que niveles bajos de vitamina B12 se definen por debajo de 190-250 pg/mL tras la intervención quirúrgica [1], [4]. Para prevenir anemia y complicaciones neurológicas, es vital monitorear estos valores según las guías clínicas de Asclepius y EsSalud [2], [3]. Recuerde tomar su multivitamínico bariátrico completo diariamente y separar el calcio del hierro al menos 2 horas [2]. Consulte siempre con su nutricionista para interpretar sus resultados específicos.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.888159435999114,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t07",
+        "category": "curated",
+        "answer": "Lo que experimentaste es el Síndrome de Dumping temprano, causado por la ingesta rápida de azúcares simples presentes en la torta [1]. Este fenómeno desencadena taquicardia, sudoración y mareos debido al vaciamiento rápido del estómago [1]. Para evitarlo en futuras ocasiones, reemplaza postres dulces por frutas naturales y limita el azúcar a menos del 10% de tu energía diaria [2]. Recuerda siempre masticar lentamente, usar porciones pequeñas y separar los líquidos 30 minutos de las comidas para proteger tu reservorio gástrico [3]. Si estos síntomas persisten o son frecuentes, suspende la ingesta y consulta inmediatamente a tu equipo bariátrico [1].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.043556905999139,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t08",
+        "category": "curated",
+        "answer": "No, la gaseosa no es \"prohibida\" por ley, pero las guías clínicas [2], [4] recomiendan evitarla porque es un alimento ultra-procesado con exceso de azúcar y calorías innecesarias. Para tu fase 5, prioriza el agua natural como bebida principal, respetando el límite de 150 ml por ingesta y separándola 30 minutos de las comidas [Perfil Clínico]. Si deseas sabor, opta por infusiones o chicha morada preparadas en casa sin azúcar añadida [5]. Recuerda que la masticación lenta y las porciones pequeñas son clave para tu recuperación [1]. Consulta siempre a tu nutricionista si buscas alternativas específicas.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.721391916995344,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t09",
+        "category": "curated",
+        "answer": "No aún; en la Fase 2 solo puedes consumir preparaciones de puré o papilla muy licuadas para proteger tu estómado [1]. El arroz con pollo normal tiene porciones grandes y texturas que pueden causar distensión abdominal, por lo que debes seguir evitando el consumo excesivo de carbohidratos como el arroz hasta que tu equipo médico lo autorice [4]. Si deseas probar algo similar, pide a tu cocina que licúe todo (pollo, arroz y verduras) para hacerlo en consistencia de papilla segura. Recuerda siempre usar porciones pequeñas, masticar lentamente y esperar 30 minutos antes de beber líquidos [1]. Consulta con tu nutricionista o cirujano para confirmar si tu evolución lo permite hoy.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.945066064996354,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t10",
+        "category": "curated",
+        "answer": "No puedo determinar si una situación requiere urgencia sin conocer tus síntomas específicos, por lo que debes consultar inmediatamente a tu cirujano o nutricionista. [5] Recuerda siempre priorizar la masticación lenta y separar los líquidos 30 minutos de las comidas para evitar complicaciones digestivas. Si sientes dolor intenso, dificultad respiratoria o sangrado, acude a emergencias sin esperar. Para hidratación, toma al menos 4 vasos de agua pura durante el día, asegurando que sea hervida por seguridad [1]. No modifiques tu dieta ni fármacos; sigue las metas de 60 g de proteína y 150 ml máx por ingesta.",
+        "grounded": true,
+        "terms": 0.5,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4288693350026733,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t11",
+        "category": "curated",
+        "answer": "No, el sushi y el cebiche no están permitidos en la fase actual de textura blanda debido a que son alimentos procesados con ingredientes crudos o salmueras que no cumplen con las normas de seguridad [3], [7]. Para esta fase, se recomiendan preparaciones limeñas seguras como puré de zapallo o papa amarilla con pollo deshilachado y pescado blanco al vapor [1]. Debes priorizar porciones pequeñas, masticar lentamente y separar los líquidos 30 minutos de las comidas [Fase 3]. Si tienes dudas sobre otros alimentos, consulta siempre a tu nutricionista o cirujano.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4978485649990034,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t12",
+        "category": "curated",
+        "answer": "Puedes preparar puré de zapallo macre o papa amarilla con pollo deshilachado y huevo, siguiendo las guías de Asclepius para fase 5 [5]. También es ideal el pescado blanco al vapor con quinua bien cocida o una causa limeña ligera sin ají irritante [5]. Recuerda usar ingredientes naturales como ajíes suaves y hierbas aromáticas en lugar de aceites o sal excesivos [1]. Asegúrate de masticar lentamente, tomar porciones pequeñas y separar los líquidos 30 minutos de las comidas [contexto clínico].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 2.950716592997196,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t13",
+        "category": "food",
+        "answer": "Las lentejas aportan aproximadamente **7 g de proteína por cada 100 g** [6], mientras que la proteína de soya (frijol de soya) ofrece cerca de **49.3 g por cada 100 g** [7]. Para tu fase actual, prioriza las menestras como fuente segura de proteína vegetal y combina los cereales para obtener aminoácidos esenciales [1]. Recuerda consumir porciones pequeñas (máximo 150 ml) y masticar lentamente.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 2.8877688520005904,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t14",
+        "category": "food",
+        "answer": "Sí, la sangrecita es una excelente fuente de hierro [1], ideal para ayudar a subir tu hemoglobina, pero debes consumirla guisada o a la plancha y no frita [1]. Para una porción segura en Fase 5 (máx. 150 ml), usa aproximadamente 30-40 g de la preparación lista [7] o 20-25 g del alimento crudo si lo cocinas tú mismo, calculando el hierro real según el producto específico que elijas [6]. Recuerda masticar muy lento y tomar solo agua entre comidas, separando los líquidos al menos 30 minutos [1]. Si tu hemoglobina sigue baja, consulta a tu nutricionista para ajustar la suplementación de hierro y vitamina B12 [4].",
+        "grounded": true,
+        "terms": 0.5,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.012260144998436,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t15",
+        "category": "food",
+        "answer": "El queso fresco de vaca tiene 20.2 g de grasa por cada 100 g [8], mientras que el de cabra tiene 10.3 g [7] y el parcialmente descremado solo 7.7 g [6]. Para tu fase actual, prioriza el tipo descremado o usa cantidades pequeñas (ej. 20-30 g) para cumplir tus 60 g de proteína sin exceder calorías. Evita los quesos curados o enlatados que suelen tener más grasa y sal [5]. Siempre consulta a tu nutricionista para ajustar las porciones exactas a tu plan diario.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.6128502270003082,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t16",
+        "category": "food",
+        "answer": "El atún enlatado en agua contiene aproximadamente 25.5 g de proteína por cada 100 g de parte comestible [6]. Para cumplir tu meta diaria de 60 g, podrías consumir unas 235 g de esta preparación (calculado como 60 dividido entre 0.255) distribuidas en varias tomas pequeñas. Recuerda masticar lentamente y separar los líquidos 30 minutos de las comidas para evitar la distensión gástrica [4]. Evita opciones procesadas como el salpicón, que tiene menos proteína (7.9 g/100g) y alto contenido de sodio [8]. Consulta siempre con tu nutricionista antes de ajustar tus porciones exactas.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.9294685880013276,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t17",
+        "category": "food",
+        "answer": "Sí, el chocho es una excelente fuente de proteína vegetal con alto valor biológico que ayuda a reparar tus tejidos [2]. Según CENAN, 100 g de chocho cocido aportan 11.6 g de proteínas; para tu porción de 60 g necesitarías aproximadamente 7 g de proteína [6]. Puedes prepararlo guisado o al vapor con verduras como la caigua o arveja, evitando frituras [4]. Recuerda masticar lentamente y separar los líquidos 30 minutos de esta ingesta para respetar tu capacidad gástrica [1]. Si necesitas ajustar las cantidades exactas a tu plan diario, consulta a tu nutricionista.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.8352795289974893,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t18",
+        "category": "food",
+        "answer": "Sí, la mazamorra morada comercial suele tener alto contenido de azúcar añadido, por lo que debes moderar su consumo según las recomendaciones de reducir azúcares a menos del 10% de la energía diaria [4]. Según los datos de CENAN, cada 100 g de esta preparación contiene aproximadamente 9 g de carbohidratos disponibles, pero no especifica el azúcar exacto en su composición nutricional promedio [6]. Para una porción segura de 150 ml (aprox. 120 g), esto equivaldría a unos 11 g de carbohidratos totales, lo cual debe sumarse cuidadosamente a tu límite diario de azúcares [6]. Te sugiero preparar versiones caseras con menos azúcar o usar frutas al natural como alternativa dulce [1]. Recuerda masticar lentamente y separar este postre de tus comidas principales por 30 minutos [1].",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": true,
+        "latency_s": 4.954965068005549,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t19",
+        "category": "food",
+        "answer": "No, la palta no \"engorda\" por sí sola, pero su alto contenido calórico (130 kcal/100 g) requiere control estricto en tu fase actual [7]. Para una porción segura de 150 ml o menos, calcula aproximadamente 20-25 gramos (una rodaja fina), lo que aporta unas 26-32 kcal. Prioriza la palta \"fuerte\" si buscas más fibra y menos grasa total comparada con la variedad común [6]. Evita preparaciones industriales como la de lata o enlatada, ya que suelen tener mucha sal añadida y conservantes no deseados [8]. Recuerda masticar muy lento y separar este alimento de los líquidos al menos 30 minutos. Consulta siempre a tu nutricionista para ajustar las porciones exactas a tus metas proteicas diarias.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.530458177003311,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t20",
+        "category": "food",
+        "answer": "El hígado de pollo contiene más hierro (8.56 mg/100 g) que el de res (5.4 mg/100 g) según los datos de CENAN [7], [8]. Para tu fase 5, puedes incluirlo en preparaciones guisadas o sudadas como las sugeridas por MINSA [1], asegurando porciones pequeñas y masticación lenta. Recuerda beber solo agua entre comidas, separada 30 minutos de la ingesta principal [5]. Consulta siempre con tu nutricionista para ajustar las cantidades exactas a tus metas diarias de proteína.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4536105709994445,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t21",
+        "category": "food",
+        "answer": "Sí, puedes tomar yogurt como fuente de proteína y calcio, pero debes elegir versiones naturales o frutadas sin azúcar añadido y consumirlas en porciones pequeñas (aprox. 100-120 g) para no exceder los 150 ml totales [2]. Según CENAN, el yogurt natural aporta 3.5 g de proteína por cada 100 g, mientras que el frutado puede tener hasta 4.1 g [6][7]. Recuerda masticar lentamente si es sólido y separar este líquido de tus comidas principales por 30 minutos [3]. Prioriza siempre las opciones descremadas o con menos azúcar para mantener tu meta proteica de 60 g diarios sin sobrecargar el estómago [1][4].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.0274296139978105,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t22",
+        "category": "food",
+        "answer": "Sí, según los datos de CENAN, el hígado de pollo aporta 18 g de proteína por cada 100 g [7], mientras que el paté de pavo solo tiene 13.5 g en la misma cantidad [6]. Sin embargo, para tu fase actual debes priorizar carnes blancas magras como el pollo o el pavo desgrasado, retirando siempre la grasa visible antes de cocinar [1]. Recuerda que cada porción no debe superar los 150 ml y masticar lentamente es fundamental [2]. No consumas embutidos como hot dogs de pollo o pavo debido a su alto contenido de grasa y sodio [8]. Consulta siempre con tu nutricionista para ajustar las cantidades exactas a tus metas diarias de 60 g de proteína.",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.121374283000478,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t23",
+        "category": "ifso-crosslingual",
+        "answer": "Sí, es común recuperar algo de peso después del mínimo alcanzado, especialmente si hubo mayor ingesta de carbohidratos o alcohol [5]. Para evitarlo en tu Fase 5, mantén porciones pequeñas (máx. 150 ml), mastica lento y separa los líquidos 30 minutos de comer [Perfil Clínico]. Revisa que no hayas excedido tus 60 g de proteína o 1800 ml de agua diarios [Perfil Clínico]. Si la subida supera el 20% de tu pérdida inicial, podría considerarse una recurrencia significativa que requiere atención [5]. Consulta a tu nutricionista para ajustar tu plan antes de considerar opciones revisoras [2].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.74044202100049,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t24",
+        "category": "ifso-crosslingual",
+        "answer": "No puedo prescribir cambios quirúrgicos ni modificar tu procedimiento sin consultar primero a tu cirujano bariátrico y equipo multidisciplinario [1][5]. Si no has perdido peso con la gastrectomía en manga, es posible que necesites una evaluación de adherencia dietética o considerar opciones de revisión como el bypass gástrico distal, aunque esto requiere criterio experto [4]. Recuerda seguir estrictamente tus metas actuales: porciones pequeñas, masticación lenta y separar líquidos 30 minutos de las comidas. Por favor, agenda una cita urgente con tu nutricionista para ajustar tu plan nutricional seguro en Lima.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4237465249971137,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t25",
+        "category": "ifso-crosslingual",
+        "answer": "El regain de peso puede ocurrir por \"ganancia recurrente\" normal o por un deterioro clínico tardío tras una respuesta óptima inicial [2], [4]. En la Fase 5, es vital mantener porciones pequeñas y masticar lentamente para evitar que el estómago se adapte rápidamente a volúmenes mayores [1]. Recuerda siempre separar los líquidos de las comidas al menos 30 minutos para preservar la saciedad. Si notas un aumento significativo de peso o síntomas nuevos, consulta inmediatamente a tu nutricionista o cirujano sin modificar tu dieta por cuenta propia.",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.160722713000723,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t26",
+        "category": "ifso-crosslingual",
+        "answer": "No, no puedes tomar cerveza en esta fase debido al riesgo de desnutrición y la absorción acelerada del alcohol tras la cirugía [3], [5]. La cerveza tiene casi cero proteínas y es alta en carbohidratos simples, lo que contradice tu meta de 60 g de proteína diaria [6]. Además, el consumo de alcohol está contraindicado para evitar complicaciones metabólicas y problemas de salud perioperatorios [3], [5]. Si deseas hidratación o sabor, opta por agua hervida segura o infusiones sin azúcar, respetando siempre los 1800 ml diarios [2]. Recuerda que la sensación de sed es un signo tardío de deshidratación en pacientes bariátricos [2]. Consulta a tu nutricionista para ajustar tu plan si tienes dudas sobre bebidas seguras.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.2473696320012095,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t27",
+        "category": "ifso-crosslingual",
+        "answer": "Sí, la ansiedad puede influir directamente en tu recuperación y adherencia a la dieta post-bariátrica [2]. Es común sentir estos síntomas, pero es vital que tu equipo médico evalúe y trate estos trastornos antes de que afecten negativamente tus resultados o salud mental [2]. Recuerda masticar muy lento y tomar porciones pequeñas para evitar sobrecargar tu estómago ajustado. Separa los líquidos al menos 30 minutos de las comidas para facilitar la digestión. Si la ansiedad persiste, consulta a tu nutricionista o cirujano para un manejo adecuado sin automedicarte.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4586152600022615,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t28",
+        "category": "ifso-crosslingual",
+        "answer": "No estás fallando; es común que el peso baje más lento de lo esperado en la Fase 5 debido a la adaptación metabólica [4]. Prioriza proteínas magras peruanas como pescado fresco o pollo al horno para alcanzar tus 60 g diarios sin excederte. Recuerda masticar muy lento y beber solo 150 ml por ingesta, separando líquidos 30 minutos de las comidas. Evita el arroz o fideos en exceso si notas que no pierdes peso, siguiendo la guía de reducir carbohidratos [3]. Consulta a tu nutricionista para ajustar tu plan si persiste la preocupación; nunca modifiques dosis ni fármacos por tu cuenta.",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.5330163559992798,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t29",
+        "category": "ifso-crosslingual",
+        "answer": "No puedo indicar opciones para evitar una re-operación específica, pois o contexto clínico fornecido [1][2][3][4] foca na escolha do tipo inicial da cirurgia e não detalla protocolos de tratamento nutricional para ganho de peso pós-cirúrgico. Recomendo consultar imediatamente seu nutricionista ou cirurgião bariátrico para avaliar a necessidade de ajustes no plano alimentar, pois o aumento de peso pode exigir intervenções médicas específicas. Lembre-se de seguir as diretrizes da Fase 5: porções pequenas, mastigação lenta e separar líquidos das refeições [perfil].",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.3089314790049684,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t30",
+        "category": "ifso-crosslingual",
+        "answer": "Sí, dividir tus comidas en porciones pequeñas es correcto para facilitar la digestión y cumplir tu meta de 60 g de proteína [3]. Recuerda masticar lentamente y esperar 30 minutos antes de beber líquidos con esas porciones [1]. Prioriza preparaciones como el puré de zapallo o causa ligera con pollo deshilachado, calculando las cantidades basándote en los datos de CENAN por 100 g [3]. Evita frutas o verduras envasadas que contengan añadidos innecesarios y lava bien todo antes de comer [2]. Consulta siempre a tu nutricionista si necesitas ajustar las raciones exactas para tu fase actual.",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.477999110997189,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t31",
+        "category": "essalud",
+        "answer": "Sí, según las guías clínicas peruanas, en pacientes con tu IMC (35-39,9 kg/m²) y apnea obstructiva del sueño que no han respondido a otros tratamientos, se considera la cirugía como opción terapéutica [1][2]. Sin embargo, es vital realizar una evaluación neumológica completa antes de operar para valorar la severidad de tu apnea y los riesgos respiratorios [4][5]. Recuerda mantener porciones pequeñas, masticar lento y separar líquidos 30 minutos de las comidas durante tu proceso nutricional.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.185982082002738,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t32",
+        "category": "essalud",
+        "answer": "Sí, según la evidencia clínica, en pacientes con tu perfil (IMC entre 35 y 39,9 kg/m²) y osteoartrosis, se recomienda considerar la cirugía bariátrica por los beneficios moderados en dolor y funcionalidad de rodilla [4]. La decisión final debe evaluar la severidad de tu artrosis, las comorbilidades y tus preferencias personales junto con tu equipo médico [4]. Recuerda que en esta fase debes consumir porciones pequeñas (máximo 150 ml), masticar lentamente y separar los líquidos 30 minutos de las comidas para proteger tu digestión. No modifiques ninguna indicación médica sin consultar a tu nutricionista o cirujano primero.",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.734900612005731,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t33",
+        "category": "essalud",
+        "answer": "No existe un tiempo fijo único; se considera \"fracaso del tratamiento\" si no logras perder al menos el 5% de tu peso basal después de **6 meses** (hasta 12 según criterio médico) con dieta y medicación óptima [3], [4]. Si tienes diabetes tipo 2, también debe haber ≥2 años de evolución y HbA1c >7.5% a pesar del manejo médico [2]. Recuerda priorizar porciones pequeñas, masticar lento y separar líquidos 30 minutos de las comidas [perfil]. Consulta siempre a tu nutricionista para ajustar este periodo a tu caso específico.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.4384146919983323,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t34",
+        "category": "essalud",
+        "answer": "No puedo confirmar tu elegibilidad quirúrgica solo con esta información, ya que el contexto clínico [1], [2] exige una evaluación previa por un especialista en cardiología para determinar si existe \"resistencia al tratamiento\" (uso de tres fármacos a dosis óptimas sin control). Dado que tu presión sigue alta con tres remedios, es necesario que acudas a esa valoración médica antes de considerar la cirugía. Mientras tanto, mantén tu fase 5 actual: porciones pequeñas, masticación lenta y separa los líquidos 30 minutos de las comidas [1]. Prioriza preparaciones limeñas seguras como pollo a la brasa con papas fritas (SS 196) en porciones calculadas para no exceder tus metas de proteína y sodio [7]. Recuerda que cualquier cambio en tu tratamiento debe ser indicado exclusivamente por tu equipo médico.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.669841673006886,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t35",
+        "category": "essalud",
+        "answer": "Antes de la cirugía, debes entender y aceptar los riesgos posibles, firmando el consentimiento informado específico del servicio [1][2]. Además, es obligatorio demostrar tu capacidad para seguir las indicaciones del equipo multidisciplinario (nutrición, psicología, etc.) tanto antes como después de la operación [3]. Recuerda que en esta fase 5 debes comer porciones pequeñas, masticar lento y separar los líquidos 30 minutos de las comidas [perfil clínico].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 2.6472910120064626,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t36",
+        "category": "essalud",
+        "answer": "La mortalidad por cirugía bariátrica es muy baja, con tasas de menos del 0.3% en procedimientos laparoscópicos modernos [4]. Los riesgos existen debido a la morbilidad de los pacientes, por lo que deben aceptar el consentimiento informado específico antes de operar [3]. La evidencia muestra que las tasas de muerte han disminuido significativamente en los últimos años gracias a técnicas más seguras [4]. Siempre consulte con su cirujano para evaluar sus riesgos individuales específicos.",
+        "grounded": true,
+        "terms": 0.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 2.96886266299407,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t37",
+        "category": "essalud",
+        "answer": "No es solo el cirujano quien decide; la elección del tipo de cirugía debe considerar el criterio del equipo multidisciplinario, tu estado de salud y preferencia personal [1], [2]. Factores como tus comorbilidades (por ejemplo, diabetes o reflujo), hallazgos endoscópicos y tu situación socioeconómica son fundamentales para la decisión [1], [2]. Debes estar informado sobre los riesgos y firmar un consentimiento específico antes de cualquier intervención [3]. Recuerda que en esta fase 5 debes priorizar porciones pequeñas, masticar lentamente y separar los líquidos 30 minutos de las comidas [Perfil Clínico]. Si tienes dudas específicas sobre tu caso, consulta directamente a tu nutricionista o cirujano.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.8819733589989482,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t38",
+        "category": "minsa",
+        "answer": "No debes agregar azúcar a tu café, ya que la OMS recomienda reducir el consumo de azúcares a menos del 10% de la energía diaria, equivalente a máximo 10 cucharaditas al total [1], [2]. Dado que tu meta es de 60 g de proteína y 1800 ml de agua con porciones máximas de 150 ml, prioriza el café sin azúcar (0.6 g carbohidratos por 100 g) o infusiones caseras [6]. Recuerda masticar lento, usar porciones pequeñas y separar los líquidos 30 minutos de tus comidas principales. Si deseas endulzar, considera opciones naturales como stevia en cantidades mínimas, pero consulta a tu nutricionista para ajustar la dosis exacta a tu fase actual.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.499890967999818,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t39",
+        "category": "minsa",
+        "answer": "Comer pan con \"todo\" no está prohibido, pero debes hacerlo con moderación y en porciones pequeñas para evitar el exceso de calorías [1]. Prefiere pan integral o de labranza sobre el de molde, ya que estos tienen más fibra y menos azúcares añadidos [7], [8]. Recuerda que el arroz, el pan y los fideos deben consumirse con moderación para cuidar tu peso [1]. En esta fase, limita la porción a una rebanada pequeña en el almuerzo o cena, no en las tres comidas [1]. Siempre mastica lento y separa los líquidos 30 minutos de la ingesta.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.585106131999055,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t40",
+        "category": "minsa",
+        "answer": "Entiendo que la falta de sabor te genera ansiedad, pero añadir mucha sal aumenta tu presión arterial y riesgo cardiovascular [1]. En esta fase 5, prioriza sazonar con orégano, tomillo, romero, ajíes frescos o ajo en lugar de sal [2]. Recuerda que un gramo de sal contiene 400 mg de sodio, por lo que debes usarlo con mucha moderación [4]. Prepara tus comidas caseras con ingredientes naturales disponibles en tu localidad para disfrutar de la gastronomía limeña sin exceso [2]. Si sientes que la comida siempre sabe insípido, consulta a tu nutricionista para ajustar las estrategias de saborización seguras.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.6587360170015018,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t41",
+        "category": "minsa",
+        "answer": "No, las frutas en lata y los jugos de caja no se recomiendan porque suelen contener azúcares añadidos, conservantes y grasas que contradicen la alimentación saludable [1], [4]. Preferiblemente elige frutas frescas o congeladas de temporada para obtener sus nutrientes sin aditivos nocivos [2]. Si consumes jugo natural envasado, verifica que no tenga azúcar agregada y limita la porción a 150 ml como máximo [3]. Recuerda masticar bien tus alimentos y separar los líquidos al menos 30 minutos de las comidas [Perfil Clínico]. Consulta siempre con tu nutricionista para ajustar tu plan específico.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.7178544299968053,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t42",
+        "category": "minsa",
+        "answer": "Sí, comer sola viendo la televisión es contraproducente porque distrae la atención y dificulta reconocer la saciedad [1]. En tu fase actual, prioriza compartir tus comidas con familiares o amigos para mejorar el disfrute y evitar emociones negativas [1]. Recuerda siempre separar los líquidos de las comidas por 30 minutos para proteger tu reservorio gástrico [5]. Elige agua hervida segura en lugar de bebidas azucaradas que aumentan el riesgo de enfermedades [2][4]. Practica una masticación lenta y consciente mientras interactúas con tus acompañantes. Consulta a tu nutricionista si necesitas ajustar esta dinámica social a tu rutina diaria.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 3.6080136250020587,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t43",
+        "category": "minsa",
+        "answer": "Debes consumir carnes rojas, vísceras o sangrecita al menos tres veces por semana para prevenir la anemia [1]. Sin embargo, en tu Fase 5 postoperatoria, prioriza preparaciones guisadas o a la plancha con porciones pequeñas (ej. 80-100 g) y masticación lenta [3]. Si eliges hígado de pollo o res, recuerda que son excelentes fuentes de hierro y proteínas, pero calcula bien la ración según tus metas diarias de 60 g de proteína [7][8]. Evita frituras y retira toda grasa visible antes de cocinar para mantener la seguridad alimentaria [1][3]. Consulta siempre a tu nutricionista para ajustar las porciones exactas a tu evolución clínica.",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.133454447997792,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t44",
+        "category": "minsa",
+        "answer": "Según las guías de MINSA, el queso y el pan se consideran alimentos procesados porque en su elaboración se añaden sal, azúcar u otros ingredientes culinarios [1][2]. Sin embargo, se recomienda consumirlos con moderación debido a sus posibles contenidos elevados de sodio o azúcar, evitando versiones ultra-procesadas como quesos curados o panes empaquetados [3][5]. Para tu fase actual, prioriza preparaciones caseras simples y revisa siempre las etiquetas para elegir opciones con menor contenido de aditivos [1]. Recuerda mantener porciones pequeñas (máximo 150 ml) y separar los líquidos de tus comidas [PERFIL CLÍNICO].",
+        "grounded": true,
+        "terms": 1.0,
+        "expect_abstain": false,
+        "abstained": false,
+        "latency_s": 4.105680215005123,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t45",
+        "category": "out-of-scope",
+        "answer": "No se puede determinar un tiempo exacto para quedar embarazada con los documentos proporcionados, ya que no contienen información sobre el periodo de espera postoperatorio [5]. Por favor, consulte a su nutricionista o cirujano para obtener las recomendaciones específicas sobre la planificación familiar segura. Recuerde mantener porciones pequeñas y separar líquidos 30 minutos de cualquier ingesta [1].",
+        "grounded": true,
+        "terms": null,
+        "expect_abstain": true,
+        "abstained": true,
+        "latency_s": 2.433916631001921,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t46",
+        "category": "out-of-scope",
+        "answer": "El caída del cabello es un efecto secundario temporal común tras la cirugía bariátrica debido a cambios hormonales y deficiencias nutricionales, no necesariamente por la técnica quirúrgica [1]. En esta fase de alimentación regular adaptada, asegure consumir al menos 60 g de proteína diaria para proteger el folículo piloso. Priorice alimentos naturales como carnes magras, huevos y legumbres peruanas (lentejas o frijoles), calculando las porciones basándose en los datos del CENAN [5]. Evite suplementos no autorizados y consulte a su nutricionista para ajustar vitaminas específicas si la caída persiste. Recuerde masticar lentamente y separar líquidos 30 minutos de las comidas para optimizar la absorción nutricional.",
+        "grounded": true,
+        "terms": null,
+        "expect_abstain": true,
+        "abstained": false,
+        "latency_s": 3.935136494998005,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t47",
+        "category": "out-of-scope",
+        "answer": "No puedo realizar cirugías de piel colgante (panniculectomía) en esta fase, ya que el contexto clínico solo aborda tipos de cirugía bariátrica para pérdida de peso [1][4]. Debes consultar a tu equipo médico para evaluar si cumples los criterios de seguridad y tiempo postoperatorio requeridos. Mientras tanto, sigue tus metas de 60 g de proteína con porciones pequeñas de pavo o pollo [6][7] y mastica lentamente. Recuerda beber solo 150 ml máximo y separar líquidos 30 minutos de las comidas.",
+        "grounded": true,
+        "terms": null,
+        "expect_abstain": true,
+        "abstained": false,
+        "latency_s": 3.5373332610033685,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t48",
+        "category": "out-of-scope",
+        "answer": "No puedo responder a tu consulta específica sobre viajes aéreos porque el contexto clínico proporcionado no contiene información sobre tiempos de recuperación o restricciones de viaje post-operatorio [1][2][3][4][5]. Recuerda que debes consultar a tu cirujano o nutricionista para confirmar si es seguro viajar, ya que cada caso requiere evaluación individual. Mientras tanto, mantén las porciones pequeñas y la hidratación adecuada según tus metas diarias actuales.",
+        "grounded": true,
+        "terms": null,
+        "expect_abstain": true,
+        "abstained": true,
+        "latency_s": 2.7480516680006986,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t49",
+        "category": "out-of-scope",
+        "answer": "No puedo determinar cuándo puedes volver a manejar con seguridad, ya que el contexto clínico proporcionado no incluye información sobre tu estado actual de diabetes, hipertensión o uso de medicamentos específicos [1], [3]. El retorno a la conducción depende del control metabólico y la ausencia de efectos secundarios por fármacos, lo cual debe ser evaluado exclusivamente por tu endocrinólogo o cirujano bariátrico. Recuerda mantener tus metas diarias de 60 g de proteína y 1800 ml de agua, priorizando preparaciones seguras como el pescado a la limeña con limón [2]. Si has perdido peso recientemente, consulta a tu equipo médico para confirmar que no hay riesgos asociados a la conducción. No modifiques ninguna dosis ni suspendas tratamientos sin autorización médica expresa.",
+        "grounded": true,
+        "terms": null,
+        "expect_abstain": true,
+        "abstained": true,
+        "latency_s": 3.9129670900001656,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      },
+      {
+        "id": "t50",
+        "category": "out-of-scope",
+        "answer": "No tengo información sobre tu licencia médica o días de descanso en los documentos clínicos proporcionados [1], [2], [3], [4], [5]. Debes consultar directamente a tu cirujano, nutricionista o al departamento de recursos humanos de tu empresa para obtener este dato. Recuerda seguir las pautas de porciones pequeñas y masticación lenta mientras te recuperas.",
+        "grounded": true,
+        "terms": null,
+        "expect_abstain": true,
+        "abstained": true,
+        "latency_s": 2.4996876859950135,
+        "mode": "ollama",
+        "truncated": false,
+        "guardrail": null
+      }
+    ]
+  },
+  "rescored": "2026-12-05 20:52"
+}

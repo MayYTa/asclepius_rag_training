@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+from pathlib import Path
 
 from asclepius_rag import __version__
 from asclepius_rag.config import get_settings
@@ -88,9 +89,16 @@ def _cmd_eval(args: argparse.Namespace) -> None:
     from asclepius_rag.evaluation import run
 
     _, md_path = run(get_settings(), tuple(args.modes), args.generate, args.k, args.k_foods,
-                     args.name)
+                     args.name, args.set)
     print(md_path.read_text(encoding="utf-8"))
     print(f"saved {md_path} (+ .json)")
+
+
+def _cmd_rescore(args: argparse.Namespace) -> None:
+    from asclepius_rag.evaluation import rescore
+
+    for path in args.reports:
+        print(f"rescored {rescore(Path(path))}")
 
 
 def _cmd_stats(_: argparse.Namespace) -> None:
@@ -151,8 +159,14 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--generate", action="store_true", help="also generate answers (slow)")
     p.add_argument("-k", type=int, default=5, help="guideline chunks retrieved")
     p.add_argument("--k-foods", type=int, default=3, help="food records retrieved")
-    p.add_argument("--name", help="results file name (default: timestamp)")
+    p.add_argument("--set", choices=["dev", "test"], default="dev",
+                   help="dev = questions.yaml (tuned on), test = held-out test_questions.yaml")
+    p.add_argument("--name", help="results file name (default: <set>-<timestamp>)")
     p.set_defaults(func=_cmd_eval)
+
+    p = sub.add_parser("rescore", help="re-score saved answers after fixing labels or scorers")
+    p.add_argument("reports", nargs="+", metavar="JSON", help="eval/results/<name>.json")
+    p.set_defaults(func=_cmd_rescore)
     # Step 4: serve
 
     args = parser.parse_args(argv)

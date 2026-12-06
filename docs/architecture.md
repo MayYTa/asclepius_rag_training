@@ -29,9 +29,11 @@ Limitations this repo addresses:
 | MVP | This repo |
 |---|---|
 | ~9 hand-written chunks in `seed.ts` | Real guideline PDFs parsed and chunked by section |
-| Embeddings computed (OpenAI) but **never used** for ranking | Hybrid retrieval: lexical + vector (nomic-embed-text) |
-| Hosted LLM only | Local Ollama (qwen3 4b/9b) or Groq, switched by config |
-| No evaluation | Question set with retrieval hit-rate and citation checks |
+| Embeddings computed (OpenAI) but **never used** for ranking | Hybrid retrieval: BM25 + vector (`bge-m3`) fused with RRF |
+| Lexical scorer: substring hits, no stemming, food records not separated | BM25 with Spanish stemming; separate food collection gated on food names |
+| Guardrail regexes missed plurals and refused recipe requests ("receta") | Plural-aware patterns; only the prescription senses of "receta" are blocked |
+| Hosted LLM only | Local Ollama (`qwen3.5:4b` / `9b`) or Groq, switched by config |
+| No evaluation | Dev set + held-out test set of patient-style questions, CIs and paired tests, reports in `eval/results/` |
 
 ## This repo
 
@@ -40,7 +42,7 @@ data/sources.yaml ─► ingest/ (parse → chunk) ─► chunks.jsonl ─► em
                                                                           ├ asclepius_guidelines
                                                                           └ asclepius_foods
                                                                                │
-question ─► guardrails/ ─► retrieval/ (lexical + vector, both collections) ◄───┘
+question ─► guardrails/ ─► retrieval/ (BM25 + vector → RRF, both collections) ◄┘
                                │
                                ▼
                          generation/ (prompt + Ollama | Groq)

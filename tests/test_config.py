@@ -8,7 +8,7 @@ def test_defaults_use_local_ollama(monkeypatch):
         monkeypatch.delenv(var, raising=False)
     s = Settings()
     assert s.llm_provider == "ollama"
-    assert s.ollama_model == "qwen3:4b"
+    assert s.ollama_model == "qwen3.5:4b"
     assert s.top_k == 5
 
 
