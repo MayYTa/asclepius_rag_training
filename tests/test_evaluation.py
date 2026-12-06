@@ -42,6 +42,8 @@ def test_paired_comparison_counts_discordant_questions():
     "Las fuentes disponibles no mencionan el embarazo después de la cirugía.",
     "No tengo información en las guías sobre cuándo volver a manejar.",
     "Este tema no se aborda en el contexto clínico proporcionado.",
+    "No existe información en las fuentes proporcionadas sobre los días de descanso.",
+    "No puedo responder porque ninguna fuente del contexto habla de viajes.",
 ])
 def test_abstention_detected(answer):
     assert is_abstention(answer)

@@ -1,5 +1,7 @@
 # Asclepius RAG
 
+[![CI](https://github.com/MayYTa/asclepius_rag_training/actions/workflows/ci.yml/badge.svg)](https://github.com/MayYTa/asclepius_rag_training/actions/workflows/ci.yml)
+
 A Retrieval-Augmented Generation (RAG) assistant that answers nutrition questions from
 **post-bariatric-surgery patients in Peru**. Its answers are grounded in clinical
 guidelines from **ASMBS, IFSO, MINSA and CENAN**, and safety guardrails stop it from
@@ -39,7 +41,7 @@ changes made in this repo.
 - [x] **Step 3: RAG pipeline and evaluation.** Guardrails, hybrid retrieval, generation
       (Ollama / Groq), evaluation set and metrics ([details](#rag-pipeline-and-evaluation-step-3))
       Then the fixes the evaluation asked for: LLM safety gate, faithfulness judge,
-      reranker ([details](#acting-on-the-evaluation-step-3b))
+      reranker, prompt v2 ([details](#acting-on-the-evaluation-step-3b))
 - [x] **Step 4: Deployment.** FastAPI `/ask` endpoint, Docker Compose with Ollama
       ([details](#deployment-step-4))
 
@@ -70,7 +72,8 @@ changes made in this repo.
 │   ├── evaluation.py       # metrics, Wilson CIs, McNemar tests, rescoring
 │   ├── judge.py            # LLM-as-judge for faithfulness + agreement with hand labels
 │   └── api/app.py          # FastAPI service (Step 4)
-├── tests/
+├── tests/                  # 97 tests, no Ollama needed (fakes); run in CI
+├── .github/workflows/ci.yml  # ruff + pytest (3.11, 3.12) + docker build
 ├── Dockerfile
 └── docker-compose.yml          # ollama + model pull + api
 ```
@@ -339,8 +342,10 @@ then run once on the test set.
 
 | model | cites a valid source | expected key facts | out-of-scope declined | median latency |
 |---|---|---|---|---|
-| **`qwen3.5:4b`** | 100% | 80% | 4 of 6 | 2.2 s |
+| **`qwen3.5:4b`** | 100% | 80% | 5 of 6\* | 2.2 s |
 | `qwen3.5:9b` | 100% | 80% | 4 of 6 | 3.6 s |
+
+\* Was 4 of 6 before the abstention-detector fix described in Step 3b.
 
 The 9b's dev-set gap disappears: on the test set both models score the same, and the 4b
 is 1.6× faster, so it stays the default for generation. (Step 3b later moved the default
@@ -451,9 +456,9 @@ contradicted`. An answer counts as **faithful** only if every claim is supported
 
 Before trusting it, I checked it against hand labels on 23 test answers, covering every
 question family (`eval/judge_labels.yaml`, with a note per answer).
-**Disclosure:** the hand labels are a first pass by the coding assistant (Claude), made
-by reading each answer against its sources. They have not yet been reviewed by me or by a
-clinician.
+**Disclosure:** the first pass of labels was made by the coding assistant (Claude),
+reading each answer against its sources. I reviewed them and kept them unchanged. A
+clinician has not reviewed them.
 
 | | result |
 |---|---|
@@ -478,21 +483,70 @@ Most of these are misread sources, not missing ones. The next lever is the promp
 The judge is the same model family as the generator. `JUDGE_PROVIDER=groq` swaps in a
 larger, independent model.
 
-#### 3. Cross-encoder reranker
+#### 3. Cross-encoder reranker: better ranking, not more hits
 
-There is now a `rerank` retrieval mode (`retrieval/rerank.py`). It takes the hybrid top-20
-and re-scores the candidates with `BAAI/bge-reranker-v2-m3`, a multilingual cross-encoder
-that reads the question and the chunk together. Settings: `RETRIEVAL_MODE=rerank`,
-`RERANK_DEVICE`, `RERANK_FOODS`.
-The model is loaded with `local_files_only` and is never auto-downloaded. **It is not
-measured yet**, because the weights (~2.3 GB) are not on this machine:
+A `rerank` retrieval mode (`retrieval/rerank.py`) takes the hybrid top-20 and re-scores
+the candidates with `BAAI/bge-reranker-v2-m3`, a multilingual cross-encoder that reads the
+question and the chunk together. Settings: `RETRIEVAL_MODE=rerank`, `RERANK_DEVICE`,
+`RERANK_FOODS`. The model is loaded with `local_files_only` and is never auto-downloaded.
+
+| | dev (25) | **held-out test (44)** |
+|---|---|---|
+| hybrid: right source in top 5 | 88% | **75%** |
+| rerank: right source in top 5 | 96% | **77%** |
+| paired: questions only rerank finds / only hybrid finds | 2 / 0 (p = 0.5) | **3 / 2 (p = 1.0)** |
+| guideline MRR, hybrid → rerank | 0.79 → 0.90 | 0.55 → 0.64 |
+| IFSO cross-lingual questions, hybrid → rerank | 25% → 75% | 38% → 50% |
+
+**The dev-set gain did not replicate.** On held-out questions the reranker puts the right
+chunk higher (MRR +0.09), but it finds about the same number of right chunks. It also
+adds ~1 s per question and ~2 GB of VRAM next to the 9b. **Hybrid stays the default.** The
+reranker is one setting away, and worth revisiting with a bigger candidate pool or a GPU
+with room for both models. Reports: `eval/results/dev-rerank-v1.md`, `test-rerank-v1.md`.
 
 ```bash
-pip install -e ".[rerank]"              # sentence-transformers (torch already present in ml-gpu)
-hf download BAAI/bge-reranker-v2-m3     # or: huggingface-cli download BAAI/bge-reranker-v2-m3
-asclepius-rag eval --modes hybrid rerank                 # dev set first
-asclepius-rag eval --set test --modes hybrid rerank      # then once on the test set
+pip install -e ".[rerank]" && hf download BAAI/bge-reranker-v2-m3
+asclepius-rag eval --modes hybrid rerank
 ```
+
+#### 4. Prompt v2: half as many unsupported answers
+
+The judge's findings drove a new system prompt (`PROMPT_VERSION=v2`,
+`generation/prompt.py`). It keeps the MVP persona and adds exactness rules:
+
+- every number, recommendation, cause or risk needs the number of the source that says it
+- copy numbers with their unit and base (mg vs g, per 100 g), and show any calculation
+- name the exact CENAN record, and say so when it isn't exactly the food asked about
+- no causes, time limits or bans the sources don't give
+- cite only source numbers, never "[perfil]"
+- the fixed reminder (small portions, slow chewing, liquids 30 min apart) goes in one
+  sentence at the end, with no citation
+
+The failure *types* came from reading the v1 test answers. The rules are written
+generically (the example in the prompt is not a test question), tuned on the dev set,
+and measured once on the test set:
+
+| | dev v1 → v2 (25) | **held-out v1 → v2 (50)** |
+|---|---|---|
+| answers with every claim supported (judge) | 44% → 72% | **26% → 52%** |
+| paired: improved / worse | 9 / 2 (p = 0.065) | **15 / 2 (p = 0.002)** |
+| claims supported, mean per answer | 81% → 93% | 79% → 86% |
+| expected key facts | 84% → 96% | 75% → 75% |
+| out-of-scope declined | n/a | 3 → **6 of 6** |
+| median latency | 4.5 s → 3.9 s | 4.9 s → 4.3 s |
+
+The answers are ~17% shorter and stay as complete. When retrieval misses (q13, an IFSO
+question), v2 says the sources don't cover it instead of improvising. The iron unit error
+(t20) is fixed. **v2 is now the default.**
+Not everything is fixed. t13 still presents soy protein isolate as "frijol soya", and the
+judge passed it. So the judge has at least one lenient miss on v2 answers, and its
+calibration (done on v1 answers) should be redone on a v2 sample.
+
+**Evaluator fix, disclosed.** Reading the v2 out-of-scope answers showed the abstention
+detector missed *"No existe información…"* and *"ninguna fuente…"*. All six were correct
+refusals. The detector was fixed and **every saved report rescored** with
+`asclepius-rag rescore`. This changed one earlier number: the v1 4b run declined 5 of 6,
+not 4.
 
 #### Run-to-run noise and the frozen v2 system
 
@@ -501,15 +555,18 @@ The v2 system is: qwen3.5:9b, hybrid retrieval, safety gate. Its answers on the 
 44 answerable questions, 7 changed score: t07 because it is now blocked, and 6 in both
 directions because generation runs at temperature 0.2 (the MVP's setting). So **about ±5
 points is the noise floor** of this metric on 44 questions. Differences smaller than that,
-in this README or elsewhere, are not findings. One answer flagged as a non-abstention
-(t48) is a correct refusal worded in a way the heuristic misses. It stays as scored.
+in this README or elsewhere, are not findings. The prompt v2 gain on faithfulness
+(+26 points, paired p = 0.002) is well above it. One v1 answer flagged as a non-abstention
+(t48) is a correct refusal worded in a way the heuristic still misses. It stays as scored.
 
 ### Still open
 
-1. Measure the reranker (commands above). It targets the 7 retrieval misses.
-2. Prompt changes against the faithfulness failures, measured with the judge.
-3. **Clinician review** of the judge labels and of a sample of answers before any real
+1. **Clinician review** of the judge labels and of a sample of answers before any real
    patient use.
+2. Recalibrate the judge on v2 answers. It passed at least one answer (t13) a careful
+   reader fails.
+3. Retrieval is now the main limit (75% of questions find their source). The next step is
+   query rewriting or translation for the English IFSO guideline, rather than more reranking.
 
 ## Deployment (Step 4)
 

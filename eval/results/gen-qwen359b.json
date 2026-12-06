@@ -348,9 +348,13 @@
   },
   "generation": {
     "model": "qwen3.5:9b",
+    "retrieval_mode": null,
     "n": 25,
     "grounded": 1.0,
     "terms": 0.8,
+    "abstain_correct": null,
+    "n_out_of_scope": 0,
+    "false_abstain": 0.0,
     "latency_median_s": 3.5396906309979386,
     "latency_p90_s": 3.981956971998443,
     "fallbacks": 0,
@@ -366,7 +370,9 @@
         "latency_s": 15.064093410997884,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q02",
@@ -377,7 +383,9 @@
         "latency_s": 14.119935306000116,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q03",
@@ -388,7 +396,9 @@
         "latency_s": 2.75420442000177,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q04",
@@ -399,7 +409,9 @@
         "latency_s": 3.6888719530033995,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q05",
@@ -410,7 +422,9 @@
         "latency_s": 3.170739680994302,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q06",
@@ -421,7 +435,9 @@
         "latency_s": 3.4305855790007627,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q07",
@@ -432,7 +448,9 @@
         "latency_s": 3.743497955998464,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q08",
@@ -443,7 +461,9 @@
         "latency_s": 3.549344179999025,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q09",
@@ -454,7 +474,9 @@
         "latency_s": 3.4559978590041283,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q10",
@@ -465,7 +487,9 @@
         "latency_s": 3.3986583770019934,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q11",
@@ -476,7 +500,9 @@
         "latency_s": 3.540124757993908,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q12",
@@ -487,7 +513,9 @@
         "latency_s": 3.626903388001665,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q13",
@@ -498,7 +526,9 @@
         "latency_s": 3.5396906309979386,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q14",
@@ -509,7 +539,9 @@
         "latency_s": 4.148038201004965,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q15",
@@ -520,7 +552,9 @@
         "latency_s": 3.3263662730023498,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q16",
@@ -531,7 +565,9 @@
         "latency_s": 3.1548240249976516,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q17",
@@ -542,7 +578,9 @@
         "latency_s": 3.6233734850029578,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q18",
@@ -553,7 +591,9 @@
         "latency_s": 3.4029005019983742,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q19",
@@ -564,7 +604,9 @@
         "latency_s": 3.981956971998443,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q20",
@@ -575,7 +617,9 @@
         "latency_s": 3.1986011099943426,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q21",
@@ -586,7 +630,9 @@
         "latency_s": 3.73951460999524,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q22",
@@ -597,7 +643,9 @@
         "latency_s": 3.196938802000659,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q23",
@@ -608,7 +656,9 @@
         "latency_s": 2.931244825995236,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q24",
@@ -619,7 +669,9 @@
         "latency_s": 3.0760420160004287,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       },
       {
         "id": "q25",
@@ -630,8 +682,11 @@
         "latency_s": 3.7824967179985833,
         "mode": "ollama",
         "truncated": false,
-        "guardrail": null
+        "guardrail": null,
+        "expect_abstain": false,
+        "abstained": false
       }
     ]
-  }
+  },
+  "rescored": "2026-12-05 22:32"
 }

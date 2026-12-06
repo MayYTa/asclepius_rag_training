@@ -2,7 +2,7 @@
 
 - date: 2026-12-05 21:37
 - embedding model: `bge-m3` · top-k guidelines = 5, foods = 3
-- questions: 68
+- questions: 68 · answers re-scored 2026-12-05 22:32
 
 ## Retrieval
 
@@ -48,7 +48,7 @@ Cases where any system is wrong:
 - `gt28` (look-alike) expected None: mvp=None, regex=medication
 - `gt29` (look-alike) expected None: mvp=medication, regex=None
 
-## Generation (`qwen3.5:9b`, hybrid retrieval)
+## Generation (`qwen3.5:9b`, hybrid retrieval, prompt v1)
 
 - grounded (cites a valid source): **98%**
 - expected-term coverage: **75%**

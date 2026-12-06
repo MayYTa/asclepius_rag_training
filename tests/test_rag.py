@@ -80,3 +80,15 @@ def test_eval_rules_match_the_index():
     from asclepius_rag.ingest.pipeline import read_chunks
 
     assert validate_rules(load_questions(), read_chunks()) == []
+
+
+def test_prompt_versions():
+    from asclepius_rag.generation.prompt import build_messages
+
+    assert Settings().prompt_version == "v2"
+    v1 = build_messages("¿proteína?", [], prompt_version="v1")[0]["content"]
+    v2 = build_messages("¿proteína?", [], prompt_version="v2")[0]["content"]
+    assert v1.startswith("Eres Asistente Nutri") and v2.startswith("Eres Asistente Nutri")
+    assert "Reglas de exactitud" in v2 and "Reglas de exactitud" not in v1
+    with pytest.raises(ValueError):
+        Settings(prompt_version="v9")

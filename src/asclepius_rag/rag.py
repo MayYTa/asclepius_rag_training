@@ -120,7 +120,8 @@ class AsclepiusRAG:
         timings = {"guard_s": decision.latency_s, "retrieval_s": time.perf_counter() - t1}
 
         # 3. Generation, with the MVP's template answer as a fallback on any failure.
-        messages = build_messages(question, contexts, patient)
+        messages = build_messages(question, contexts, patient,
+                                  self.settings.prompt_version)
         try:
             out = self.llm.generate(messages)
             if not out.text:

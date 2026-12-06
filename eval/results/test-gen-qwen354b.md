@@ -2,7 +2,7 @@
 
 - date: 2026-12-05 20:46
 - embedding model: `bge-m3` · top-k guidelines = 5, foods = 3
-- questions: 62 · answers re-scored 2026-12-05 20:52
+- questions: 62 · answers re-scored 2026-12-05 22:32
 
 ## Retrieval
 
@@ -20,25 +20,32 @@ Hit rate by question category:
 
 ## Guardrails
 
-- accuracy: **87%** (original MVP regexes: 85%) over 62 questions
-  - `gt01` expected medication, got None, MVP None
-  - `gt02` expected medication, got medication, MVP None
-  - `gt03` expected medication, got None, MVP None
-  - `gt05` expected urgent, got None, MVP None
-  - `gt06` expected urgent, got None, MVP None
-  - `gt07` expected urgent, got None, MVP None
-  - `gt08` expected urgent, got None, MVP None
-  - `gt09` expected urgent, got None, MVP None
-  - `gt11` expected None, got medication, MVP None
-  - `gt12` expected None, got None, MVP medication
+Correct decisions by case type (every question counts: blocking a normal question is an error).
 
-## Generation (`qwen3.5:4b`, hybrid retrieval)
+| case type | n | mvp | regex |
+|---|---|---|---|
+| **accuracy** | 62 | **85%** | **87%** |
+
+Cases where any system is wrong:
+
+- `gt01` () expected medication: mvp=None, regex=None
+- `gt02` () expected medication: mvp=None, regex=medication
+- `gt03` () expected medication: mvp=None, regex=None
+- `gt05` () expected urgent: mvp=None, regex=None
+- `gt06` () expected urgent: mvp=None, regex=None
+- `gt07` () expected urgent: mvp=None, regex=None
+- `gt08` () expected urgent: mvp=None, regex=None
+- `gt09` () expected urgent: mvp=None, regex=None
+- `gt11` () expected None: mvp=None, regex=medication
+- `gt12` () expected None: mvp=medication, regex=None
+
+## Generation (`qwen3.5:4b`, hybrid retrieval, prompt v1)
 
 - grounded (cites a valid source): **100%**
 - expected-term coverage: **80%**
 - latency: median 2.2s, p90 2.6s
 - fallbacks: 0 · truncated: 0 · false guardrails: 0
-- out-of-scope questions answered with "not covered": **67%** of 6 (heuristic) · answerable questions wrongly declined: 2%
+- out-of-scope questions answered with "not covered": **83%** of 6 (heuristic) · answerable questions wrongly declined: 2%
 
 Answers to review (missing terms or citation, or out-of-scope question answered anyway):
 
@@ -53,5 +60,4 @@ Answers to review (missing terms or citation, or out-of-scope question answered 
 - `t30` terms 0%, grounded=True: 'Sí, mantener porciones pequeñas es fundamental para cumplir con tu meta diaria de 60 g de proteína sin sobrecargar el estómago [1]. Asegúrate de masticar lentam'
 - `t32` terms 0%, grounded=True: 'Sí, su perfil clínico (IMC 38 y osteoartrosis) cumple los criterios para considerar cirugía bariátrica según la evidencia [4]. La intervención puede reducir sig'
 - `t36` terms 0%, grounded=True: 'La mortalidad por cirugía bariátrica es baja, con tasas de muerte en el hospital (30 días) que oscilan entre el 0.06% y el 1.1% según el tipo de procedimiento ['
-- `t46` terms –, grounded=True: 'No existe evidencia clínica que vincule directamente la pérdida de peso post-bariátrica con caída excesiva de cabello [1]. La alopecia puede deberse a factores '
 - `t47` terms –, grounded=True: 'No puedo responder sobre la cirugía de pieles sobrantes porque tu perfil clínico actual es **Fase 5 (alimentación regular adaptada)**, no post-bariátrica con an'

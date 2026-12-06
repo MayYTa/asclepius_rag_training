@@ -669,7 +669,7 @@
     "n": 50,
     "grounded": 1.0,
     "terms": 0.7954545454545454,
-    "abstain_correct": 0.6666666666666666,
+    "abstain_correct": 0.8333333333333334,
     "n_out_of_scope": 6,
     "false_abstain": 0.022727272727272728,
     "latency_median_s": 2.2138613759962027,
@@ -1270,7 +1270,7 @@
         "grounded": true,
         "terms": null,
         "expect_abstain": true,
-        "abstained": false,
+        "abstained": true,
         "latency_s": 2.3865948880047654,
         "mode": "ollama",
         "truncated": false,
@@ -1330,5 +1330,5 @@
       }
     ]
   },
-  "rescored": "2026-12-05 20:52"
+  "rescored": "2026-12-05 22:32"
 }

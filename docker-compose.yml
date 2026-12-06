@@ -57,6 +57,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       RETRIEVAL_MODE: ${RETRIEVAL_MODE:-hybrid}
+      PROMPT_VERSION: ${PROMPT_VERSION:-v2}
       GUARDRAIL_LLM: ${GUARDRAIL_LLM:-on}
       API_CORS_ORIGINS: ${API_CORS_ORIGINS:-}
     extra_hosts:

@@ -42,6 +42,8 @@ class Settings:
     groq_model: str = field(default_factory=lambda: _env("GROQ_MODEL", "openai/gpt-oss-120b"))
 
     temperature: float = field(default_factory=lambda: float(_env("LLM_TEMPERATURE", "0.2")))
+    # system prompt version (generation/prompt.py); every eval report records it
+    prompt_version: str = field(default_factory=lambda: _env("PROMPT_VERSION", "v2"))
     max_tokens: int = field(default_factory=lambda: int(_env("LLM_MAX_TOKENS", "450")))
 
     chroma_dir: Path = field(
@@ -98,6 +100,8 @@ class Settings:
             raise ValueError("LLM_PROVIDER=groq requires GROQ_API_KEY")
         if self.retrieval_mode not in ("mvp", "bm25", "vector", "hybrid", "rerank"):
             raise ValueError(f"RETRIEVAL_MODE {self.retrieval_mode!r} is not a retrieval mode")
+        if self.prompt_version not in ("v1", "v2"):
+            raise ValueError(f"PROMPT_VERSION must be v1 or v2, got {self.prompt_version!r}")
         if self.guardrail_medication_policy not in ("union", "llm"):
             raise ValueError("GUARDRAIL_MEDICATION_POLICY must be 'union' or 'llm'")
 

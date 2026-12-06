@@ -52,6 +52,9 @@ _ABSTAIN = re.compile(
     r"ofrece)n?\b"
     r"|no (se )?(mencionan?|abordan?|especifican?|cubren?|incluyen?|detallan?)\b"
     r"|fuera del? (alcance|contexto)"
+    # added after reading prompt-v2 answers: "No existe información…", "ninguna fuente…"
+    r"|no existen? (informaci|datos?|evidencia)"
+    r"|ninguna (de las )?(fuentes?|guias?|fragmentos?|documentos?)\b"
 )
 
 # The MVP's original medication/urgent patterns (JS), used only for comparison.
@@ -330,8 +333,11 @@ def evaluate_generation(rag, questions: list[EvalQuestion]) -> dict[str, Any]:
             "truncated": bool(res.notice and "truncada" in res.notice),
             "guardrail": res.guardrail,
         })
-    return _summarize_generation(rows, getattr(rag.llm, "model", None),
-                                 getattr(rag, "retrieval_mode", None))
+    out = _summarize_generation(rows, getattr(rag.llm, "model", None),
+                                getattr(rag, "retrieval_mode", None))
+    settings = getattr(rag, "settings", None)
+    out["prompt"] = getattr(settings, "prompt_version", "v1")
+    return out
 
 
 def rescore(json_path: Path) -> Path:
@@ -437,7 +443,8 @@ def render_markdown(report: dict[str, Any]) -> str:
     gen = report.get("generation")
     if gen:
         lines += ["", (f"## Generation (`{gen['model']}`, "
-                       f"{gen.get('retrieval_mode') or 'hybrid'} retrieval)\n"),
+                       f"{gen.get('retrieval_mode') or 'hybrid'} retrieval, "
+                       f"prompt {gen.get('prompt', 'v1')})\n"),
                   f"- grounded (cites a valid source): **{_pct(gen['grounded'])}**",
                   f"- expected-term coverage: **{_pct(gen['terms'])}**",
                   (f"- latency: median {gen['latency_median_s']:.1f}s, "

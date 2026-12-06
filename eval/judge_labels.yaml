@@ -2,8 +2,9 @@
 #
 # report:  eval/results/test-gen-v2.json (qwen3.5:9b, hybrid, safety gate on; held-out set)
 # labeler: first pass by the coding assistant (Claude), reading each answer against the exact
-#          chunks the generator saw. NOT yet reviewed by a clinician or the project author:
-#          the author should review/override, then re-run with --labels-only.
+#          chunks the generator saw. Reviewed by the project author: no changes.
+#          Not reviewed by a clinician. To override a label, edit it and re-run with
+#          --labels-only.
 # sample:  23 answers spread over every question family (curated, food, IFSO, EsSalud, MINSA,
 #          out-of-scope). t07 is excluded: the safety gate blocked it, so there is no answer.
 #

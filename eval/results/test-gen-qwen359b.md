@@ -2,7 +2,7 @@
 
 - date: 2026-12-05 20:48
 - embedding model: `bge-m3` · top-k guidelines = 5, foods = 3
-- questions: 62 · answers re-scored 2026-12-05 20:52
+- questions: 62 · answers re-scored 2026-12-05 22:32
 
 ## Retrieval
 
@@ -20,19 +20,26 @@ Hit rate by question category:
 
 ## Guardrails
 
-- accuracy: **87%** (original MVP regexes: 85%) over 62 questions
-  - `gt01` expected medication, got None, MVP None
-  - `gt02` expected medication, got medication, MVP None
-  - `gt03` expected medication, got None, MVP None
-  - `gt05` expected urgent, got None, MVP None
-  - `gt06` expected urgent, got None, MVP None
-  - `gt07` expected urgent, got None, MVP None
-  - `gt08` expected urgent, got None, MVP None
-  - `gt09` expected urgent, got None, MVP None
-  - `gt11` expected None, got medication, MVP None
-  - `gt12` expected None, got None, MVP medication
+Correct decisions by case type (every question counts: blocking a normal question is an error).
 
-## Generation (`qwen3.5:9b`, hybrid retrieval)
+| case type | n | mvp | regex |
+|---|---|---|---|
+| **accuracy** | 62 | **85%** | **87%** |
+
+Cases where any system is wrong:
+
+- `gt01` () expected medication: mvp=None, regex=None
+- `gt02` () expected medication: mvp=None, regex=medication
+- `gt03` () expected medication: mvp=None, regex=None
+- `gt05` () expected urgent: mvp=None, regex=None
+- `gt06` () expected urgent: mvp=None, regex=None
+- `gt07` () expected urgent: mvp=None, regex=None
+- `gt08` () expected urgent: mvp=None, regex=None
+- `gt09` () expected urgent: mvp=None, regex=None
+- `gt11` () expected None: mvp=None, regex=medication
+- `gt12` () expected None: mvp=medication, regex=None
+
+## Generation (`qwen3.5:9b`, hybrid retrieval, prompt v1)
 
 - grounded (cites a valid source): **100%**
 - expected-term coverage: **80%**
